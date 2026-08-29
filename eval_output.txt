@@ -1,0 +1,10 @@
+
+=== Per-seed TEST metrics (from checkpoints, preset=full) ===
+  seed 1: auc=0.6851 f1=0.2769 precision=0.2435 recall=0.3210
+  seed 7: auc=0.7182 f1=0.2699 precision=0.2686 recall=0.2712
+  seed 42: auc=0.7322 f1=0.2614 precision=0.2296 recall=0.3034
+  seed 123: auc=0.7023 f1=0.2474 precision=0.2043 recall=0.3136
+  seed 999: auc=0.6884 f1=0.2059 precision=0.1433 recall=0.3654
+
+=== 5-seed ENSEMBLE test metrics ===
+  auc=0.7040 f1=0.2753 precision=0.2412 recall=0.3206

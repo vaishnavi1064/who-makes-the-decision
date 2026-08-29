@@ -1,0 +1,117 @@
+{
+  "sources": {
+    "assessments": "results/taxonomy_sample_assessments.json",
+    "recovery": "results/recovery_postfix.json",
+    "threshold": 0.5
+  },
+  "recovery": {
+    "status": "present",
+    "n_complete_both_arms": 40,
+    "overall": {
+      "n": 40,
+      "arm_A_full_investigation": {
+        "n": 40,
+        "recovered": 31,
+        "rate": 0.775
+      },
+      "arm_B_singleshot_txonly": {
+        "n": 40,
+        "recovered": 0,
+        "rate": 0.0
+      },
+      "delta_recovered": 31,
+      "delta_rate": 0.775,
+      "recovered_by_investigation_only": 31,
+      "lost_by_investigation_only": 0
+    },
+    "by_walletgat_caught": {
+      "true": {
+        "n": 20,
+        "arm_A_full_investigation": {
+          "n": 20,
+          "recovered": 19,
+          "rate": 0.95
+        },
+        "arm_B_singleshot_txonly": {
+          "n": 20,
+          "recovered": 0,
+          "rate": 0.0
+        },
+        "delta_recovered": 19,
+        "delta_rate": 0.95,
+        "recovered_by_investigation_only": 19,
+        "lost_by_investigation_only": 0
+      },
+      "false": {
+        "n": 20,
+        "arm_A_full_investigation": {
+          "n": 20,
+          "recovered": 12,
+          "rate": 0.6
+        },
+        "arm_B_singleshot_txonly": {
+          "n": 20,
+          "recovered": 0,
+          "rate": 0.0
+        },
+        "delta_recovered": 12,
+        "delta_rate": 0.6,
+        "recovered_by_investigation_only": 12,
+        "lost_by_investigation_only": 0
+      }
+    },
+    "tx_only_baseline_recovered": 0,
+    "cost": {
+      "n_arm_A_records": 40,
+      "avg_tool_calls_per_case": 4.88,
+      "avg_wall_time_s_per_case": null,
+      "wall_time_recorded": false
+    },
+    "investigation_quality": {
+      "deep_tool_rate": 1.0,
+      "flow_trace_rate": 0.9,
+      "shallow_stop_rate": 0.0,
+      "flow_missed_rate": 0.05,
+      "graph_override_rate": 0.775,
+      "policy_versions": [
+        "single_wallet_090_v1"
+      ]
+    }
+  },
+  "disagreement": {
+    "n_assessed": 160,
+    "cells": {
+      "agree_suspicious": 76,
+      "agree_clean": 73,
+      "disagree_B_score_high_regs_clear": 4,
+      "disagree_C_score_low_regs_flag": 7
+    },
+    "correctness": {
+      "disagree_B_score_high_regs_clear": {
+        "agent1_right": 3,
+        "agent2_right": 1,
+        "unlabeled": 0
+      },
+      "disagree_C_score_low_regs_flag": {
+        "agent1_right": 0,
+        "agent2_right": 7,
+        "unlabeled": 0
+      }
+    }
+  },
+  "faithfulness": {
+    "survivor_citations": 202,
+    "survivor_verified_true": 202,
+    "survivor_faithful_rate": 1.0,
+    "by_method": {
+      "exact": 181,
+      "normalised": 21
+    },
+    "gate_overrides": 2,
+    "strip_events": 37,
+    "strip_total_assessments": 160,
+    "strip_rate": 0.23125,
+    "citations_removed": 40,
+    "citations_proposed_total": 242
+  }
+}

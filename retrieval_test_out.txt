@@ -1,0 +1,56 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[Retriever] Loading bi-encoder: all-mpnet-base-v2
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 9977.01it/s]
+[1mMPNetModel LOAD REPORT[0m from: sentence-transformers/all-mpnet-base-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[Retriever] Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|##########| 105/105 [00:00<00:00, 19444.65it/s]
+[1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+bert.embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[Retriever] Loaded chunk embeddings for MMR  (2021 chunks, 768-dim).
+--- 1 | FinCEN SAR Narrative Guidance  [query: structuring_threshold_evasion] | score=1.000
+It is unknown what happened to the funds after the deposits to XYZ Bank. Due to the pattern and manner of recent transactions, it appears that the cash deposits to credit Doe?s Auto Sales were structured to evade the reporting requirement of the Bank Secrecy Act. Additionally, the immediate movement of funds out of the bank to another financial ins
+
+--- 2 | FATF 40 Recommendations (2025)  [query: structuring_threshold_evasion] | score=0.659
+1. The designated thresholds for transactions are as follows: ? Casinos (under Recommendation 22) - USD/EUR 3,000 ? For dealers in precious metals and dealers in precious stones when engaged in any cash transaction (under Recommendations 22 and 23) - USD/EUR 15,000. Financial transactions above a designated threshold include situations where the tr
+
+--- 3 | FinCEN SAR Narrative Guidance  [query: rapid_fund_movement_short_holding] | score=0.688
+John Doe is the owner of Doe?s Auto Sales and a signer on the account. Jane Doe is an additional signer. The account was opened in September 2002 at the Happy Valley branch in Anytown, CA. Account activity is usually extrem ely limited and several months involve periods of no account activity. However, many suspicious and structured transactions we
+
+--- 4 | FinCEN SAR Narrative Guidance  [query: structuring_threshold_evasion] | score=0.500
+Provide as completely as possible a full picture of the suspicious activity involved. For example, if what appears to be structuring of currency deposits is matched with outgoing wire transfers from the accounts, the SAR narrative should include information about both the structuring and outbound transfers (including dates, destinations, amounts, a
+
+--- 5 | FATF 40 Recommendations (2025)  [query: structuring_threshold_evasion] | score=0.458
+H. LARGE CASH TRANSACTION REPORTING 14. Countries should consider the feasibility and utility of a system where financial institutions and DNFBPs would report all domestic and international currency transactions above a fixed amount.
+
+--- 6 | FinCEN SAR Narrative Guidance  [query: structuring_threshold_evasion] | score=0.473
+The customer, a grocery store and its owner, are suspected of intentionally structuring cash deposits to circumvent federal reporting requirements. The customer is also engaged in activity indicative of an informal value transfer operation: deposits of bulk cash, third party out of state personal checks and money orders, and engaging in aggregate w
+
+--- 7 | FinCEN SAR Narrative Guidance  [query: layering_integration_typology] | score=0.417
+All records related to this matter are being maintained by the bank?s central branch operations officer in Burlington, VT. Comments: The narrative is a well-written summary identifying all aspects of the suspicious transactions conducted by the suspect businesses including the apparent structuring of cash deposits on multiple days at multiple branc
+
+--- 8 | FinCEN SAR Narrative Guidance  [query: structuring_threshold_evasion] | score=0.426
+J.) To the best of my knowledge, no information has been excluded from this report. K.) Currency was involved. L.) 224-307711. Comments: Although the bank responds to the checklist found in the SAR instructions, it fails to provide a chronological and complete account of the violation of law in order to explain the nature of the suspicious activity
+
+--- 9 | FinCEN SAR Narrative Guidance  [query: rapid_fund_movement_short_holding] | score=0.446
+Comments: The narrative is a well-written summary identifying all aspects of the suspicious transactions conducted by the suspect businesses including the apparent structuring of cash deposits on multiple days at multiple branch locations, the use of a foreign account to facilitate wire transfers to the customer?s accounts through a correspondent b
+
+--- 10 | FinCEN SAR Narrative Guidance  [query: layering_integration_typology] | score=0.402
+Examples of some common patterns of suspicious activity are: ? a lack of evidence of legitimate business activity, or any business operations at all, undertaken by many of the parties to the transaction(s); ? unusual financial nexuses and transactions occurring among certain business types (e.g., food importer dealing with an auto parts exporter); 
+
+--- 11 | FATF 40 Recommendations (2025)  [query: structuring_threshold_evasion] | score=0.329
+(b) Dealers in precious metals and dealers in precious stones should be required to report suspicious transactions when they engage in any cash transaction with a customer equal to or above the applicable designated threshold. (c) Trust and company service providers should be required to report suspicious transactions for a client when, on behalf o
+
+--- 12 | FinCEN SAR Narrative Guidance  [query: structuring_threshold_evasion] | score=0.281
+Copy of the questionable activity report (QAR) from Bank Secrecy Act Department outlining the suspected structuring of cash-in activity by our customer, Management Services, a management company for the period of 07/10/02 to 07/22/02. B.) Management Services, financially, via the suspected structuring of cash-in activity to avoid CTR reporting. C.)
+

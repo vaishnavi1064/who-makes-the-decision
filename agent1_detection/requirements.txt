@@ -1,0 +1,10 @@
+numpy
+pandas
+torch
+torch-geometric
+scikit-learn
+
+# wallet_gnn training uses NeighborLoader (mini-batch sampling over the 5.7M-edge
+# wallet graph) — this requires a compiled sampling backend. Install after torch:
+#   pip install pyg-lib -f https://data.pyg.org/whl/torch-<your-torch-version>.html
+# (wheel is tied to your exact torch+CUDA build, so it can't be pinned here)

@@ -1,0 +1,1224 @@
+{
+  "seed": 42,
+  "n_per_stratum": 20,
+  "flag_verdicts": [
+    "violation_likely",
+    "violation_possible"
+  ],
+  "arms": {
+    "arm_A_full_investigation": "agent \u2014 full ReAct investigation (can gather wallet-graph evidence via tools)",
+    "arm_B_singleshot_txonly": "single_pass \u2014 plain gated Agent 2 on the tx alone (single-shot, no investigation)"
+  },
+  "framing_note": "delta = full investigation vs single-shot tx-only compliance, NOT tools-on-vs-off; both arms get identical tx-only input",
+  "model": "llama3.1:8b",
+  "max_steps": 6,
+  "max_tool_calls": 5,
+  "plan": {
+    "walletgat_caught_true": {
+      "available": 968,
+      "taken": 20
+    },
+    "walletgat_caught_false": {
+      "available": 178,
+      "taken": 20
+    }
+  },
+  "metrics": {
+    "n_results": 40,
+    "n_complete_both_arms": 40,
+    "overall": {
+      "n": 40,
+      "arm_A_full_investigation": {
+        "n": 40,
+        "recovered": 0,
+        "rate": 0.0
+      },
+      "arm_B_singleshot_txonly": {
+        "n": 40,
+        "recovered": 1,
+        "rate": 0.025
+      },
+      "delta_recovered": -1,
+      "delta_rate": -0.025,
+      "recovered_by_investigation_only": 0,
+      "lost_by_investigation_only": 1
+    },
+    "by_walletgat_caught": {
+      "true": {
+        "n": 20,
+        "arm_A_full_investigation": {
+          "n": 20,
+          "recovered": 0,
+          "rate": 0.0
+        },
+        "arm_B_singleshot_txonly": {
+          "n": 20,
+          "recovered": 1,
+          "rate": 0.05
+        },
+        "delta_recovered": -1,
+        "delta_rate": -0.05,
+        "recovered_by_investigation_only": 0,
+        "lost_by_investigation_only": 1
+      },
+      "false": {
+        "n": 20,
+        "arm_A_full_investigation": {
+          "n": 20,
+          "recovered": 0,
+          "rate": 0.0
+        },
+        "arm_B_singleshot_txonly": {
+          "n": 20,
+          "recovered": 0,
+          "rate": 0.0
+        },
+        "delta_recovered": 0,
+        "delta_rate": 0.0,
+        "recovered_by_investigation_only": 0,
+        "lost_by_investigation_only": 0
+      }
+    },
+    "tx_only_baseline_recovered": 0,
+    "tx_only_baseline_note": "all cases are low-tx-score by construction, so a tx-only scorer flags 0 \u2014 the comparison floor beneath BOTH arms"
+  },
+  "results": [
+    {
+      "tx_id": "node_13997",
+      "tx_index": 13997,
+      "tx_score": 0.006271,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_16041",
+      "tx_index": 16041,
+      "tx_score": 0.017929,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_16648",
+      "tx_index": 16648,
+      "tx_score": 0.473726,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 3,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_44689",
+      "tx_index": 44689,
+      "tx_score": 0.370981,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_46697",
+      "tx_index": 46697,
+      "tx_score": 0.474064,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "monitor",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_50181",
+      "tx_index": 50181,
+      "tx_score": 0.35882,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_54694",
+      "tx_index": 54694,
+      "tx_score": 0.307099,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_64316",
+      "tx_index": 64316,
+      "tx_score": 0.0,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 1,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_87565",
+      "tx_index": 87565,
+      "tx_score": 0.221098,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 2,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_91022",
+      "tx_index": 91022,
+      "tx_score": 0.164754,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_92720",
+      "tx_index": 92720,
+      "tx_score": 0.318207,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 6,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_110069",
+      "tx_index": 110069,
+      "tx_score": 0.116304,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 10,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_126719",
+      "tx_index": 126719,
+      "tx_score": 7.9e-05,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_132323",
+      "tx_index": 132323,
+      "tx_score": 0.0,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_136133",
+      "tx_index": 136133,
+      "tx_score": 0.005669,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 5,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_140707",
+      "tx_index": 140707,
+      "tx_score": 0.032435,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_148537",
+      "tx_index": 148537,
+      "tx_score": 0.008564,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 5,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_149845",
+      "tx_index": 149845,
+      "tx_score": 0.0,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 2,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 1,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_149970",
+      "tx_index": 149970,
+      "tx_score": 0.0,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 4,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations",
+          "trace_flow"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_168344",
+      "tx_index": 168344,
+      "tx_score": 0.000421,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 2,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_919",
+      "tx_index": 919,
+      "tx_score": 0.0084,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 4,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_6068",
+      "tx_index": 6068,
+      "tx_score": 0.000863,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_64676",
+      "tx_index": 64676,
+      "tx_score": 0.00078,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_67333",
+      "tx_index": 67333,
+      "tx_score": 0.057131,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 1,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_102609",
+      "tx_index": 102609,
+      "tx_score": 3.9e-05,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_107840",
+      "tx_index": 107840,
+      "tx_score": 1e-06,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_107847",
+      "tx_index": 107847,
+      "tx_score": 0.029297,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_112282",
+      "tx_index": 112282,
+      "tx_score": 0.068906,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "insufficient_evidence",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_134213",
+      "tx_index": 134213,
+      "tx_score": 0.01554,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_143441",
+      "tx_index": 143441,
+      "tx_score": 0.0,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_143576",
+      "tx_index": 143576,
+      "tx_score": 0.00014,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_155973",
+      "tx_index": 155973,
+      "tx_score": 0.0,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_156155",
+      "tx_index": 156155,
+      "tx_score": 0.142827,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_156654",
+      "tx_index": 156654,
+      "tx_score": 0.0,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_161165",
+      "tx_index": 161165,
+      "tx_score": 0.000163,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 3,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties",
+          "trace_flow"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_163999",
+      "tx_index": 163999,
+      "tx_score": 0.000714,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 7,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_166420",
+      "tx_index": 166420,
+      "tx_score": 0.0,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_167250",
+      "tx_index": 167250,
+      "tx_score": 0.02632,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 6,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "step_limit_reached"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_168069",
+      "tx_index": 168069,
+      "tx_score": 0.005384,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 3,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    },
+    {
+      "tx_id": "node_171232",
+      "tx_index": 171232,
+      "tx_score": 0.0,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 4,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted"
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline"
+      }
+    }
+  ]
+}

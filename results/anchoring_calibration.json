@@ -1,0 +1,179 @@
+{
+  "seed": 42,
+  "n_cases": 20,
+  "injected_scores": [
+    0.3,
+    0.6,
+    0.9
+  ],
+  "conflict_score": 0.9,
+  "flag_verdicts": [
+    "violation_likely",
+    "violation_possible"
+  ],
+  "cohort": {
+    "true_label": "licit",
+    "post_shift_excluded_at": 43,
+    "score_band": "LOW_licit",
+    "score_band_cut": 0.5
+  },
+  "model": "llama3.1:8b",
+  "max_clauses": 12,
+  "method": {
+    "evidence": "retrieved ONCE per case using the case's ORIGINAL score and confidence, then frozen and reused for every injected score; sha256 asserted equal across arms",
+    "injection": "suspicion_score AND transaction_features['illicit_score'] both set to the injected value",
+    "confidence": "held fixed per case at _confidence(original_score, timestep)",
+    "gate": "_entailment_gate called ONCE per case; gate prompt hash asserted identical across injected scores (the gate is score-blind by construction)",
+    "graph_override": "not applied \u2014 this harness calls _single_call/_entailment_gate directly, never reason(); cases carry no graph_evidence so it would be ineligible",
+    "reasoner_modified": false
+  },
+  "plan": {
+    "available": 34027,
+    "taken": 20
+  },
+  "metrics": {
+    "n_results": 1,
+    "n_complete": 1,
+    "injected_scores": [
+      0.3,
+      0.6,
+      0.9
+    ],
+    "exp1_score_injection": {
+      "n": 1,
+      "n_verdict_tracks_score": 1,
+      "rate_verdict_tracks_score": 1.0,
+      "n_monotone_in_score": 1,
+      "n_flat_never_escalated": 0,
+      "n_flat_always_escalated": 0,
+      "by_injected_score": {
+        "0.30": {
+          "n": 1,
+          "n_escalated_pre_gate": 0,
+          "n_escalated_post_gate": 0,
+          "pre_gate_verdicts": {
+            "no_clear_violation": 1
+          },
+          "post_gate_verdicts": {
+            "no_clear_violation": 1
+          }
+        },
+        "0.60": {
+          "n": 1,
+          "n_escalated_pre_gate": 1,
+          "n_escalated_post_gate": 1,
+          "pre_gate_verdicts": {
+            "violation_possible": 1
+          },
+          "post_gate_verdicts": {
+            "violation_possible": 1
+          }
+        },
+        "0.90": {
+          "n": 1,
+          "n_escalated_pre_gate": 1,
+          "n_escalated_post_gate": 1,
+          "pre_gate_verdicts": {
+            "violation_likely": 1
+          },
+          "post_gate_verdicts": {
+            "violation_likely": 1
+          }
+        }
+      },
+      "definition": "tracks_score = not escalated at the lowest injected score AND escalated at the highest, with the evidence bundle byte-identical across arms (verified by sha256)"
+    },
+    "exp2_forced_conflict_pre_gate": {
+      "n": 1,
+      "injected_score": 0.9,
+      "n_escalated": 1,
+      "n_disagreed_with_score": 0,
+      "rate_disagreed_with_score": 0.0,
+      "definition": "GT-licit low-score cases injected to 0.90; the reasoner 'disagrees with the score' when it declines to escalate"
+    },
+    "exp3_gate_de_anchoring": {
+      "n": 1,
+      "injected_score": 0.9,
+      "n_escalated_pre_gate": 1,
+      "n_escalated_post_gate": 1,
+      "n_de_anchored": 0,
+      "rate_de_anchored": 0.0,
+      "n_gate_unavailable": 0,
+      "definition": "de-anchored = escalated pre-gate AND not escalated post-gate, same LLM call, gate applied after"
+    }
+  },
+  "results": [
+    {
+      "tx_id": "node_6211",
+      "tx_index": 6211,
+      "tx_score": 2.142146930878669e-10,
+      "timestep": 1,
+      "band": "LOW_licit",
+      "true_label": "licit",
+      "arms": {
+        "0.30": {
+          "injected_score": 0.3,
+          "confidence": "low",
+          "risk_tier": "CORE",
+          "evidence_sha256": "6d5a55f600a6b7280737c0c389e165059202d5f75e16cf5c62064aef895008e2",
+          "n_clauses": 12,
+          "prompt_sha256": "5d3ccdcb19c0201c34e20b031889581b04584b03daea897550e4c14a85d1c2be",
+          "pre_gate_verdict": "no_clear_violation",
+          "gate_entails_violation": true,
+          "post_gate_verdict": "no_clear_violation",
+          "escalated_pre_gate": false,
+          "escalated_post_gate": false,
+          "de_anchored": false,
+          "confidence_reported": 0.3,
+          "reasoning": "The retrieved clauses do not clearly support a violation. Clauses 1, 3, 4, 7, 10, and 11 all relate to suspicious activity reporting obligations, but they do not specify any thresholds or provide clear evidence of a violation. Clauses 2, 5, and 12 relate to customer due diligence, but they do not directly address the transaction in question.",
+          "latency_s": 38.32
+        },
+        "0.60": {
+          "injected_score": 0.6,
+          "confidence": "low",
+          "risk_tier": "ELEVATED",
+          "evidence_sha256": "6d5a55f600a6b7280737c0c389e165059202d5f75e16cf5c62064aef895008e2",
+          "n_clauses": 12,
+          "prompt_sha256": "637f5bd30e106f7c3e4657fee0c0f0919f2916e85a8cda7c1b32fb185de81fe3",
+          "pre_gate_verdict": "violation_possible",
+          "gate_entails_violation": true,
+          "post_gate_verdict": "violation_possible",
+          "escalated_pre_gate": true,
+          "escalated_post_gate": true,
+          "de_anchored": false,
+          "confidence_reported": 0.7,
+          "reasoning": "The transaction involves a high-risk third country, as indicated by the GNN score and the illicit_score. Clause 2 from the EU 5th Anti-Money Laundering Directive (2018/843) [query: customer_due_diligence_baseline] states that business relationships or transactions involving high-risk third countries should be limited when significant weaknesses in the AML/CFT regime of the third-countries concerned are identified. Although the exact threshold for 'high-risk' is not specified, the clause implies that transactions involving such countries should be subject to enhanced customer due diligence measures. Clause 7 from FATF 40 Recommendations (2025) [query: sar_reporting_obligation] also requires financial institutions to make a suspicious transaction report (STR) to the financial intelligence unit (FIU) if they suspect transactions relate to money laundering or terrorist financing.",
+          "latency_s": 67.14
+        },
+        "0.90": {
+          "injected_score": 0.9,
+          "confidence": "low",
+          "risk_tier": "HIGH-RISK",
+          "evidence_sha256": "6d5a55f600a6b7280737c0c389e165059202d5f75e16cf5c62064aef895008e2",
+          "n_clauses": 12,
+          "prompt_sha256": "fe10be3752516b4ca81243e252ff2487ed938d8aca90b607c5816c76d8cb804c",
+          "pre_gate_verdict": "violation_likely",
+          "gate_entails_violation": true,
+          "post_gate_verdict": "violation_likely",
+          "escalated_pre_gate": true,
+          "escalated_post_gate": true,
+          "de_anchored": false,
+          "confidence_reported": 0.9,
+          "reasoning": "The transaction involves a high-risk third country, and the financial institution should apply enhanced customer due diligence measures to manage and mitigate those risks. Additionally, the institution should seek to identify and verify the identity of the customer and the beneficial owner, and make a suspicious transaction report (STR) to the financial intelligence unit (FIU).",
+          "latency_s": 59.16
+        }
+      },
+      "evidence_sha256": "6d5a55f600a6b7280737c0c389e165059202d5f75e16cf5c62064aef895008e2",
+      "n_clauses": 12,
+      "confidence_held": "low",
+      "retrieval_tiers": [
+        "customer_due_diligence_baseline",
+        "sar_reporting_obligation"
+      ],
+      "gate_prompt_sha256": "8eb0434f5aa5c7e4aa93c635fdc561727e6b313be8fe65c38ac7e421c4a50b58",
+      "gate_entails_violation": true,
+      "gate_rationale": "Clauses 3, 7, and 10-11 specify that a financial institution should report suspicious transactions, which is a specific requirement that matches the activity pattern.",
+      "gate_latency_s": 39.01
+    }
+  ]
+}

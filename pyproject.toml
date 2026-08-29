@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-transaction-monitoring"
+version = "1.0.0"
+description = "Two-agent AML pipeline: a Balanced-BiEGCN transaction scorer (Agent 1) feeding a local RAG compliance investigator (Agent 2), running fully offline."
+readme = "README.md"
+requires-python = ">=3.12"
+
+# Reference environment for the published results: Python 3.12.10 with
+# PyTorch 2.5.1+cu121 (CUDA 12.1). See docs/SETUP_GUIDE.md.
+#
+# PyTorch is intentionally NOT listed as a dependency: it must be installed
+# first, against the CUDA build you want. See requirements.txt and
+# docs/SETUP_GUIDE.md Step 2.
+dependencies = [
+    # Agent 1 — Balanced-BiEGCN + WalletGAT
+    "torch-geometric>=2.4.0",
+    "scikit-learn>=1.3.0",
+    # Agent 2 — Compliance RAG
+    "faiss-cpu>=1.7.4",
+    "sentence-transformers>=2.7.0",
+    "pypdf>=4.0.0",
+    "ollama>=0.3.0",
+    "nltk>=3.8.0",
+    "rank-bm25>=0.2.2",
+    # Shared
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = [
+    "agent1_detection",
+    "agent2_investigation",
+    "triage",
+    "evaluation",
+    "evaluation.builders",
+    "evaluation.analysis",
+    "evaluation.synthetic",
+]

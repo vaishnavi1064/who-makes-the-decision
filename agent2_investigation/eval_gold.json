@@ -1,0 +1,679 @@
+[
+  {
+    "description": "SAR filing obligation",
+    "query": "What is the legal obligation to file a Suspicious Activity Report when a transaction is suspected of money laundering?",
+    "required_keywords": [
+      "suspicious activity report",
+      "SAR",
+      "Bank Secrecy Act",
+      "BSA",
+      "money laundering",
+      "reporting obligation"
+    ]
+  },
+  {
+    "description": "Customer due diligence",
+    "query": "What customer due diligence measures must obliged entities apply under AML regulations?",
+    "required_keywords": [
+      "customer due diligence",
+      "CDD",
+      "identify",
+      "verify",
+      "beneficial owner",
+      "obliged entit",
+      "risk-based"
+    ]
+  },
+  {
+    "description": "Structuring / threshold evasion",
+    "query": "What regulations prohibit structuring transactions below reporting thresholds to evade CTR filing?",
+    "required_keywords": [
+      "structuring",
+      "threshold",
+      "currency transaction report",
+      "CTR",
+      "smurfing",
+      "evasion",
+      "reporting"
+    ]
+  },
+  {
+    "description": "Layering in money laundering",
+    "query": "How do AML regulations address the layering phase of money laundering through complex transaction chains?",
+    "required_keywords": [
+      "layering",
+      "placement",
+      "integration",
+      "money laundering",
+      "transaction chain",
+      "illicit funds",
+      "obscure"
+    ]
+  },
+  {
+    "description": "Enhanced due diligence for PEPs",
+    "query": "When must enhanced due diligence be applied to politically exposed persons or high-risk customers?",
+    "required_keywords": [
+      "enhanced due diligence",
+      "EDD",
+      "politically exposed",
+      "PEP",
+      "high-risk",
+      "correspondent"
+    ]
+  },
+  {
+    "description": "Beneficial ownership identification",
+    "query": "What are the obligations to identify the ultimate beneficial owner of a company or account?",
+    "required_keywords": [
+      "beneficial owner",
+      "UBO",
+      "ultimate beneficial",
+      "shell compan",
+      "nominee",
+      "transparency",
+      "disclosure"
+    ]
+  },
+  {
+    "description": "Sanctions screening",
+    "query": "What obligations apply when a transaction involves a party on a sanctions or SDN list?",
+    "required_keywords": [
+      "sanction",
+      "SDN",
+      "OFAC",
+      "designated",
+      "asset freeze",
+      "blocked",
+      "prohibited transaction"
+    ]
+  },
+  {
+    "description": "Virtual assets / cryptocurrency AML",
+    "query": "What AML obligations apply to virtual asset service providers under the FATF Travel Rule?",
+    "required_keywords": [
+      "virtual asset",
+      "cryptocurrency",
+      "VASP",
+      "Travel Rule",
+      "blockchain",
+      "crypto",
+      "digital asset"
+    ]
+  },
+  {
+    "description": "High-risk jurisdictions",
+    "query": "What countermeasures must be applied to transactions from FATF grey or black list jurisdictions?",
+    "required_keywords": [
+      "high-risk",
+      "jurisdiction",
+      "grey list",
+      "black list",
+      "countermeasure",
+      "FATF",
+      "non-cooperative",
+      "scrutiny"
+    ]
+  },
+  {
+    "description": "Record keeping obligations",
+    "query": "How long must financial institutions retain transaction records and make them available to authorities?",
+    "required_keywords": [
+      "record keeping",
+      "record-keeping",
+      "retention",
+      "five year",
+      "competent authority",
+      "audit trail",
+      "identity document"
+    ]
+  },
+  {
+    "description": "STR reporting to the FIU",
+    "query": "To whom must a bank promptly report a transaction it suspects involves the proceeds of criminal activity, and what form does a suspicious transaction report take?",
+    "required_keywords": [
+      "suspicious transaction report",
+      "financial intelligence unit",
+      "FIU",
+      "report promptly"
+    ]
+  },
+  {
+    "description": "Tipping-off prohibition",
+    "query": "Is a bank employee allowed to tell a customer that a suspicious transaction report has been or will be filed about their account?",
+    "required_keywords": [
+      "tipping-off",
+      "tipping",
+      "confidential"
+    ]
+  },
+  {
+    "description": "Wire transfer originator information (Rec 16)",
+    "query": "What originator and beneficiary information must accompany cross-border wire transfers under FATF Recommendation 16?",
+    "required_keywords": [
+      "originator",
+      "beneficiary financial institution",
+      "ordering financial institution",
+      "wire transfer",
+      "recommendation 16"
+    ]
+  },
+  {
+    "description": "Incomplete sender details on incoming payment (paraphrase)",
+    "query": "What should a receiving bank do when an incoming international payment arrives without complete details identifying who sent the money?",
+    "required_keywords": [
+      "originator",
+      "incomplete",
+      "wire transfer",
+      "beneficiary financial institution",
+      "lacking"
+    ]
+  },
+  {
+    "description": "Correspondent banking and shell banks",
+    "query": "What due diligence applies to cross-border correspondent banking relationships, and are institutions permitted to maintain accounts for shell banks?",
+    "required_keywords": [
+      "correspondent",
+      "shell bank",
+      "respondent",
+      "payable-through"
+    ]
+  },
+  {
+    "description": "Informal remittance / MVTS (hawala)",
+    "query": "What AML requirements apply to money or value transfer services, including informal remittance networks such as hawala?",
+    "required_keywords": [
+      "money or value transfer",
+      "MVTS",
+      "remitt",
+      "hawala"
+    ]
+  },
+  {
+    "description": "DNFBP coverage",
+    "query": "Which designated non-financial businesses and professions, such as casinos, real estate agents, notaries and lawyers, are subject to AML obligations?",
+    "required_keywords": [
+      "DNFBP",
+      "casino",
+      "real estate",
+      "precious metals",
+      "notar"
+    ]
+  },
+  {
+    "description": "Trust and company service providers",
+    "query": "What AML obligations apply to trust and company service providers that form companies or provide nominee director services?",
+    "required_keywords": [
+      "trust and company service",
+      "company service provider",
+      "nominee"
+    ]
+  },
+  {
+    "description": "Trustee transparency for express trusts",
+    "query": "What information must trustees of express trusts obtain and hold about the settlor, protector and beneficiaries of the trust?",
+    "required_keywords": [
+      "express trust",
+      "trustee",
+      "settlor",
+      "protector"
+    ]
+  },
+  {
+    "description": "Bearer shares and nominee shareholders",
+    "query": "How do AML rules prevent the misuse of bearer shares and nominee shareholders to hide who really owns a company?",
+    "required_keywords": [
+      "bearer share",
+      "nominee",
+      "shareholding"
+    ]
+  },
+  {
+    "description": "Central beneficial ownership registers",
+    "query": "Must EU member states maintain central registers of beneficial ownership information for companies, and who is entitled to access them?",
+    "required_keywords": [
+      "central register",
+      "beneficial ownership information",
+      "register of beneficial",
+      "beneficial ownership register"
+    ]
+  },
+  {
+    "description": "Register discrepancy reporting",
+    "query": "What must an obliged entity do when it finds a mismatch between the beneficial ownership information in the central register and what its own due diligence uncovered?",
+    "required_keywords": [
+      "discrepanc",
+      "central register",
+      "beneficial ownership information"
+    ]
+  },
+  {
+    "description": "Virtual currency exchanges and custodian wallets (5AMLD)",
+    "query": "Are providers of exchange services between virtual currencies and fiat currencies, and custodian wallet providers, covered by EU anti-money-laundering rules?",
+    "required_keywords": [
+      "custodian wallet",
+      "virtual currenc",
+      "exchange services",
+      "virtual asset"
+    ]
+  },
+  {
+    "description": "Anonymous prepaid cards and e-money",
+    "query": "What limits does EU law place on anonymous prepaid cards and other electronic money products to reduce money laundering risk?",
+    "required_keywords": [
+      "prepaid",
+      "electronic money",
+      "anonym"
+    ]
+  },
+  {
+    "description": "PEP onboarding: approval and source of wealth",
+    "query": "What senior management approval and source of wealth or source of funds checks are required before establishing a relationship with a politically exposed person?",
+    "required_keywords": [
+      "politically exposed",
+      "senior management",
+      "source of wealth",
+      "source of funds",
+      "PEP"
+    ]
+  },
+  {
+    "description": "PEP family members and close associates",
+    "query": "Do enhanced AML obligations extend to relatives and close business partners of senior public officials?",
+    "required_keywords": [
+      "family members",
+      "close associates",
+      "politically exposed"
+    ]
+  },
+  {
+    "description": "Terrorist financing targeted sanctions (UNSCR 1267/1373)",
+    "query": "What obligations exist to freeze without delay the funds or other assets of persons designated under United Nations Security Council resolutions on terrorism?",
+    "required_keywords": [
+      "targeted financial sanction",
+      "1267",
+      "1373",
+      "without delay",
+      "funds or other assets"
+    ]
+  },
+  {
+    "description": "Proliferation financing sanctions",
+    "query": "What targeted financial sanctions apply to the financing of proliferation of weapons of mass destruction?",
+    "required_keywords": [
+      "proliferation",
+      "weapons of mass destruction",
+      "targeted financial sanction"
+    ]
+  },
+  {
+    "description": "Predicate offences for money laundering (6AMLD)",
+    "query": "Which underlying crimes count as predicate offences for money laundering under EU criminal law?",
+    "required_keywords": [
+      "predicate offence",
+      "criminal activity",
+      "designated categories"
+    ]
+  },
+  {
+    "description": "Criminal penalties for money laundering (6AMLD)",
+    "query": "What maximum terms of imprisonment must EU member states provide for money laundering offences?",
+    "required_keywords": [
+      "imprisonment",
+      "punishable",
+      "maximum term",
+      "four years"
+    ]
+  },
+  {
+    "description": "Liability of legal persons",
+    "query": "Can companies and other legal persons be held liable for money laundering offences committed for their benefit, and what sanctions apply?",
+    "required_keywords": [
+      "liability of legal persons",
+      "held liable",
+      "effective, proportionate and dissuasive",
+      "criminal liability"
+    ]
+  },
+  {
+    "description": "Self-laundering, aiding and abetting",
+    "query": "Is laundering the proceeds of one's own criminal conduct punishable, and does liability extend to aiding, abetting and attempting the offence?",
+    "required_keywords": [
+      "self-laundering",
+      "aiding",
+      "abetting",
+      "attempt"
+    ]
+  },
+  {
+    "description": "Simplified due diligence for lower risk",
+    "query": "When may institutions apply reduced or simplified customer checks for products, services or customers presenting a lower risk of money laundering?",
+    "required_keywords": [
+      "simplified",
+      "lower risk",
+      "low risk"
+    ]
+  },
+  {
+    "description": "Ongoing monitoring of business relationships",
+    "query": "What does ongoing monitoring of a business relationship involve, including understanding the purpose and intended nature of the relationship?",
+    "required_keywords": [
+      "ongoing monitoring",
+      "business relationship",
+      "purpose and intended nature"
+    ]
+  },
+  {
+    "description": "Identity verification sources",
+    "query": "What kinds of documents or data sources may be used to verify a customer's identity when opening an account?",
+    "required_keywords": [
+      "reliable, independent",
+      "verification",
+      "customer identification"
+    ]
+  },
+  {
+    "description": "Non-face-to-face onboarding risk",
+    "query": "What additional money laundering risks arise when customers are onboarded remotely without ever meeting in person?",
+    "required_keywords": [
+      "non-face-to-face",
+      "anonym",
+      "remote"
+    ]
+  },
+  {
+    "description": "Risk-based approach and national risk assessment",
+    "query": "How should countries and financial institutions identify, assess and mitigate their money laundering and terrorist financing risks?",
+    "required_keywords": [
+      "risk-based approach",
+      "national risk assessment",
+      "risk assessment"
+    ]
+  },
+  {
+    "description": "Internal AML programme controls",
+    "query": "What internal programme elements, such as internal controls, a compliance officer, employee training and group-wide policies, must institutions implement?",
+    "required_keywords": [
+      "internal controls",
+      "compliance officer",
+      "training",
+      "group-wide"
+    ]
+  },
+  {
+    "description": "Third-party reliance for CDD",
+    "query": "Can a financial institution rely on a third party to perform customer due diligence measures on its behalf, and who remains responsible?",
+    "required_keywords": [
+      "reliance",
+      "third part"
+    ]
+  },
+  {
+    "description": "High-risk third countries (EU)",
+    "query": "What enhanced due diligence measures and countermeasures apply to business relationships or transactions involving high-risk third countries?",
+    "required_keywords": [
+      "high-risk third countr",
+      "enhanced due diligence",
+      "countermeasure"
+    ]
+  },
+  {
+    "description": "Cash couriers and bearer negotiable instruments",
+    "query": "What declaration or disclosure controls apply to travellers physically transporting large amounts of currency or bearer negotiable instruments across borders?",
+    "required_keywords": [
+      "bearer negotiable",
+      "cash courier",
+      "declaration",
+      "disclosure system"
+    ]
+  },
+  {
+    "description": "Non-profit organisations and terrorist financing",
+    "query": "How can charities and other non-profit organisations be protected from being abused for terrorist financing purposes?",
+    "required_keywords": [
+      "non-profit",
+      "NPO",
+      "charit"
+    ]
+  },
+  {
+    "description": "New technologies risk assessment",
+    "query": "Must institutions assess money laundering risks before launching new products, new business practices or new technologies?",
+    "required_keywords": [
+      "new technolog",
+      "new products",
+      "risk assessment"
+    ]
+  },
+  {
+    "description": "SAR narrative essential elements",
+    "query": "What essential elements — who, what, when, where and why — should the narrative section of a suspicious activity report describe?",
+    "required_keywords": [
+      "narrative",
+      "essential elements",
+      "five essential",
+      "chronological"
+    ]
+  },
+  {
+    "description": "SAR supporting documentation",
+    "query": "How should supporting documentation be handled when filing a suspicious activity report — attached, retained or referenced in the narrative?",
+    "required_keywords": [
+      "supporting documentation",
+      "sar narrative",
+      "filing"
+    ]
+  },
+  {
+    "description": "SAR narrative writing style",
+    "query": "How should a SAR narrative be organised and written so that law enforcement investigators can easily understand the suspicious activity?",
+    "required_keywords": [
+      "narrative",
+      "concise",
+      "chronological"
+    ]
+  },
+  {
+    "description": "Role and powers of the FIU",
+    "query": "What is the role of a financial intelligence unit in receiving, analysing and disseminating suspicious activity disclosures?",
+    "required_keywords": [
+      "financial intelligence unit",
+      "FIU",
+      "analys"
+    ]
+  },
+  {
+    "description": "International cooperation and mutual legal assistance",
+    "query": "How do countries cooperate internationally on money laundering cases through mutual legal assistance, extradition and asset recovery?",
+    "required_keywords": [
+      "mutual legal assistance",
+      "extradition",
+      "asset recovery",
+      "egmont"
+    ]
+  },
+  {
+    "description": "Freezing, seizing and confiscation",
+    "query": "What powers allow authorities to freeze, seize and confiscate the proceeds and instrumentalities of crime, including provisional measures?",
+    "required_keywords": [
+      "confiscat",
+      "seiz",
+      "provisional measures"
+    ]
+  },
+  {
+    "description": "Supervisory sanctions for non-compliance",
+    "query": "What sanctions can supervisors impose on financial institutions that fail to comply with AML requirements, including withdrawal of licences?",
+    "required_keywords": [
+      "effective, proportionate and dissuasive",
+      "supervis",
+      "withdrawal"
+    ]
+  },
+  {
+    "description": "Occasional transaction CDD threshold",
+    "query": "At what monetary amount does an occasional transaction trigger customer due diligence requirements?",
+    "required_keywords": [
+      "occasional transaction",
+      "15,000",
+      "usd/eur 15,000",
+      "threshold"
+    ]
+  },
+  {
+    "description": "Life insurance beneficiary checks",
+    "query": "What due diligence is required on the beneficiary of a life insurance policy before the policy is paid out?",
+    "required_keywords": [
+      "life insurance",
+      "insurance policy",
+      "insurance intermediar"
+    ]
+  },
+  {
+    "description": "Split cash deposits to stay under the radar (paraphrase)",
+    "query": "A customer splits one large cash deposit into several smaller deposits over consecutive days to stay under the radar of bank reporting — which rules address this behaviour?",
+    "required_keywords": [
+      "structuring",
+      "smurf",
+      "currency transaction report",
+      "evade",
+      "evasion"
+    ]
+  },
+  {
+    "description": "Funds hopping through accounts to hide origin (paraphrase)",
+    "query": "Money hops rapidly through a chain of unrelated accounts so nobody can tell where it originally came from — how do the regulations describe and address this?",
+    "required_keywords": [
+      "layering",
+      "conceal",
+      "disguise",
+      "obscure"
+    ]
+  },
+  {
+    "description": "Real owner hiding behind holding companies (paraphrase)",
+    "query": "A firm's real owner hides behind layers of holding companies and stand-in directors — what do AML rules require institutions to do to uncover such persons?",
+    "required_keywords": [
+      "beneficial owner",
+      "nominee",
+      "conceal"
+    ]
+  },
+  {
+    "description": "Government minister's spouse opens account (paraphrase)",
+    "query": "A foreign government minister's spouse wants to open a private banking account — what additional steps must the bank take before accepting them?",
+    "required_keywords": [
+      "politically exposed",
+      "family members",
+      "senior management",
+      "source of wealth"
+    ]
+  },
+  {
+    "description": "Converting bitcoin to cash via an exchange (paraphrase)",
+    "query": "A customer converts large sums of bitcoin into cash through an online exchange platform — which AML provisions cover such services?",
+    "required_keywords": [
+      "virtual asset",
+      "virtual currenc",
+      "custodian wallet",
+      "exchange services"
+    ]
+  },
+  {
+    "description": "Pass-through account with no business rationale (paraphrase)",
+    "query": "An account receives incoming wires and immediately forwards the funds elsewhere with no apparent business rationale — what regulatory concepts describe this pattern?",
+    "required_keywords": [
+      "no apparent",
+      "economic or lawful",
+      "unusual"
+    ]
+  },
+  {
+    "description": "Counterparty on a government blacklist (paraphrase)",
+    "query": "A payment involves an individual named on a government blacklist for terrorism — what must the institution do with the customer's funds?",
+    "required_keywords": [
+      "designated person",
+      "targeted financial sanction",
+      "without delay",
+      "frozen"
+    ]
+  },
+  {
+    "description": "Multi-concept: PEP transacting via high-risk third country",
+    "query": "What combined enhanced measures apply when a politically exposed person transacts through a high-risk third country?",
+    "required_keywords": [
+      "politically exposed",
+      "enhanced due diligence",
+      "high-risk third countr"
+    ]
+  },
+  {
+    "description": "Multi-concept: SAR retention and supporting records",
+    "query": "After filing a suspicious activity report, how long must the institution keep a copy of the report and the underlying supporting records?",
+    "required_keywords": [
+      "supporting documentation",
+      "five years",
+      "retention",
+      "sar narrative"
+    ]
+  },
+  {
+    "description": "Multi-concept: structuring observed, SAR narrative content",
+    "query": "If a teller notices a customer making repeated cash deposits just below the reporting threshold, should the institution file a suspicious activity report and what should the narrative explain?",
+    "required_keywords": [
+      "structuring",
+      "currency transaction report",
+      "sar narrative",
+      "narrative"
+    ]
+  },
+  {
+    "description": "Benign: routine salary deposit",
+    "query": "A customer receives their regular monthly salary deposit into a long-held checking account — do AML regulations treat this as suspicious activity?",
+    "required_keywords": [
+      "customer due diligence",
+      "ongoing monitoring",
+      "business relationship"
+    ],
+    "note": "expect-weak"
+  },
+  {
+    "description": "Benign: small everyday card payments",
+    "query": "Are small everyday debit card purchases subject to enhanced AML scrutiny or mandatory reporting?",
+    "required_keywords": [
+      "lower risk",
+      "simplified",
+      "low risk"
+    ],
+    "note": "expect-weak"
+  },
+  {
+    "description": "Benign: tourist exchanging small holiday cash",
+    "query": "Does exchanging a small amount of holiday spending money at an airport kiosk trigger AML identification requirements?",
+    "required_keywords": [
+      "occasional transaction",
+      "threshold",
+      "15,000"
+    ],
+    "note": "expect-weak"
+  },
+  {
+    "description": "Benign: donation to a registered charity",
+    "query": "Is making a routine donation to a well-known registered charity considered money laundering?",
+    "required_keywords": [
+      "non-profit",
+      "NPO",
+      "charit"
+    ],
+    "note": "expect-weak"
+  },
+  {
+    "description": "Out of scope: interest rates and deposit insurance",
+    "query": "Do these AML regulations set limits on bank interest rates or deposit insurance coverage for savings accounts?",
+    "required_keywords": [
+      "obliged entit",
+      "financial institutions should"
+    ],
+    "note": "expect-weak"
+  }
+]

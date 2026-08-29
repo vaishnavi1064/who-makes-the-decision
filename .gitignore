@@ -1,0 +1,31 @@
+# Generated pipeline outputs — too large for git
+outputs/
+
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Local secrets (NVIDIA_API_KEY, LLM_PROVIDER)
+.env
+
+# Local Python virtual environment
+.venv/
+
+# Generated Agent 2 investigation traces
+data/investigation*.json
+
+# Editors / IDEs
+.vscode/
+.idea/
+
+# Packaging + notebook artifacts
+*.egg-info/
+.ipynb_checkpoints/

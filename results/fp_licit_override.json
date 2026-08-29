@@ -1,0 +1,1685 @@
+{
+  "description": "False-positive cost of the graph-evidence override on ground-truth LICIT transactions (agent mode, same config as Arm A).",
+  "model": "llama3.1:8b",
+  "max_steps": 6,
+  "max_tool_calls": 5,
+  "seed": 42,
+  "cells": [
+    "HIGH_licit",
+    "LOW_licit"
+  ],
+  "flag_verdicts": [
+    "violation_likely",
+    "violation_possible"
+  ],
+  "summary": {
+    "n": 72,
+    "n_override_fired": 18,
+    "n_flagged": 27,
+    "false_positive_rate": 0.375,
+    "override_fire_rate": 0.25
+  },
+  "results": [
+    {
+      "transaction_id": "node_47830",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9476972905451636,
+      "timestep": 9,
+      "y": 1,
+      "verdict": "insufficient_evidence",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": null,
+      "graph_override_tools": [],
+      "n_malformed_citations": 0,
+      "reasoning": "Reasoner error: Reasoner failed to produce valid JSON after 2 attempts."
+    },
+    {
+      "transaction_id": "node_49813",
+      "cell": "HIGH_licit",
+      "tx_score": 0.57056621075665,
+      "timestep": 9,
+      "y": 1,
+      "verdict": "insufficient_evidence",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.7846359014511108,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": ""
+    },
+    {
+      "transaction_id": "node_49910",
+      "cell": "HIGH_licit",
+      "tx_score": 0.8328354919930203,
+      "timestep": 9,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.9,
+      "disposition": "sar",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.9919055700302124,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_49910 has been flagged as HIGH-RISK with a GNN score of 0.8328 and confidence level high. The retrieved regulatory clauses indicate that the financial institution should seek to identify and verify the identity of the customer and beneficial owner, and make a suspicious transaction report (STR) to the FIU if there is suspicion of money laundering or terrorist financing."
+    },
+    {
+      "transaction_id": "node_50345",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9197117871213207,
+      "timestep": 9,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "sar",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9939038157463074,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction's high illicit score and linked wallets with similarly high illicit scores suggest a potential violation of customer due diligence and suspicious transaction reporting requirements. [GRAPH EVIDENCE OVERRIDE: 7 linked wallet(s) scored >= 0.9 (max 0.994); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_likely' to 'no_clear_violation'. Gate rationale: There is no SPECIFIC clause that describes the exact activity pattern, and the GENERIC clauses do not justify a violation on their own.]"
+    },
+    {
+      "transaction_id": "node_50468",
+      "cell": "HIGH_licit",
+      "tx_score": 0.8332266817740875,
+      "timestep": 9,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "sar",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9914528727531433,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_50468 has an illicit score of 0.8332266817740875, indicating a high risk of money laundering or terrorist financing. According to Clause 1 from the FATF 40 Recommendations (2025), if a financial institution suspects transactions relate to money laundering or terrorist financing, it should seek to identify and verify the identity of the customer and beneficial owner, and make a suspicious transaction report (STR) to the financial intelligence unit (FIU). [GRAPH EVIDENCE OVERRIDE: 16 linked wallet(s) scored >= 0.9 (max 0.991); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_likely' to 'no_clear_violation'. Gate rationale: Clause 3 specifically describes the obligation to report suspicious transactions regardless of risk, but does not indicate that this transaction is suspicious.]"
+    },
+    {
+      "transaction_id": "node_59852",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9989624333144035,
+      "timestep": 11,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9979852437973022,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [GRAPH EVIDENCE OVERRIDE: 6 linked wallet(s) scored >= 0.9 (max 0.998); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: The specific clause (Clause 2) does not imply that the activity violates a regulation, as it only mentions reporting suspicious transactions regardless of amount or completion.]"
+    },
+    {
+      "transaction_id": "node_68299",
+      "cell": "HIGH_licit",
+      "tx_score": 0.8024876991124644,
+      "timestep": 13,
+      "y": 1,
+      "verdict": "violation_likely",
+      "flagged": true,
+      "confidence": 0.9,
+      "disposition": "sar",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.9673669934272766,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_68299 has been linked to multiple transactions with high illicit scores (node_66283, node_67305) and wallets with high illicit scores (1FSqtzv2rMGuS7WKL5VPB1DFzFABamZZEJ, 1MqRMhG4w1AQADXD6G2w2ChpjZP1bJ3LGv). This pattern of suspicious activity matches the guidance in Clause 1 (FATF 40 Recommendations) and Clause 3 (FinCEN CVC Advisory FIN-2019-A003), which require financial institutions to report suspicious transactions."
+    },
+    {
+      "transaction_id": "node_68300",
+      "cell": "HIGH_licit",
+      "tx_score": 0.8900229353716814,
+      "timestep": 13,
+      "y": 1,
+      "verdict": "violation_likely",
+      "flagged": true,
+      "confidence": 0.9,
+      "disposition": "sar",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.9744899868965149,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction has been flagged with an illicit score of 0.8900229353716814, indicating a high risk of money laundering or terrorist financing. The retrieved regulatory clauses clearly support this assessment."
+    },
+    {
+      "transaction_id": "node_70987",
+      "cell": "HIGH_licit",
+      "tx_score": 0.5831778886859171,
+      "timestep": 15,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.7,
+      "disposition": "monitor",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.865637481212616,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The investigation summary indicates that the GNN score is 0.5832 with medium confidence, placing it in the ELEVATED risk tier. The retrieved regulatory clauses provide guidance on suspicious activity reporting and illicit activities."
+    },
+    {
+      "transaction_id": "node_74620",
+      "cell": "HIGH_licit",
+      "tx_score": 0.5422705011899461,
+      "timestep": 16,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.7142941951751709,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction is linked to wallets with high illicit scores (Clause 4), and the FATF Guidance on Virtual Assets and VASPs (2021) emphasizes the importance of customer due diligence, record-keeping, and suspicious transaction reporting for VASPs (Clauses 1 and 3). [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_possible' to 'no_clear_violation'. Gate rationale: There is no SPECIFIC clause that describes the exact activity pattern, and the GENERIC clauses do not justify a violation on their own.]"
+    },
+    {
+      "transaction_id": "node_77583",
+      "cell": "HIGH_licit",
+      "tx_score": 0.585539792067486,
+      "timestep": 17,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.8,
+      "disposition": "monitor",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.9972001910209656,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_77583 has an illicit score of 0.5855 and is linked to a downstream transaction with an illicit score of 0.957531299412139, indicating potential suspicious activity."
+    },
+    {
+      "transaction_id": "node_82436",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9048919345969737,
+      "timestep": 18,
+      "y": 1,
+      "verdict": "violation_likely",
+      "flagged": true,
+      "confidence": 0.9,
+      "disposition": "sar",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.9457322955131531,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_82436 has an illicit score of 0.9048919345969737, indicating a high risk of money laundering or terrorist financing. Clause 1 from FATF 40 Recommendations (2025) states that financial institutions should seek to identify and verify the identity of customers and beneficial owners when there is suspicion of money laundering or terrorist financing. This matches our query label agent_regulation_search."
+    },
+    {
+      "transaction_id": "node_83758",
+      "cell": "HIGH_licit",
+      "tx_score": 0.6888682256431207,
+      "timestep": 19,
+      "y": 1,
+      "verdict": "insufficient_evidence",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.8292543292045593,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": ""
+    },
+    {
+      "transaction_id": "node_86419",
+      "cell": "HIGH_licit",
+      "tx_score": 0.6454880484402308,
+      "timestep": 20,
+      "y": 1,
+      "verdict": "insufficient_evidence",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.992877185344696,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": ""
+    },
+    {
+      "transaction_id": "node_87990",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9939726396965165,
+      "timestep": 20,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "sar",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9976000785827637,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_87990 has been flagged with an illicit score of 0.9939726396965165, indicating a high risk of money laundering or terrorist financing. According to Clause 1 from FATF 40 Recommendations (2025), if a financial institution suspects transactions relate to money laundering or terrorist financing, it should seek to identify and verify the identity of the customer and beneficial owner, and make a suspicious transaction report (STR) to the financial intelligence unit (FIU). [GRAPH EVIDENCE OVERRIDE: 3 linked wallet(s) scored >= 0.9 (max 0.998); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_likely' to 'no_clear_violation'. Gate rationale: The SPECIFIC clause (Clause 3) describes the obligation to report suspicious transactions once formed, but does not indicate that this transaction violates a regulation.]"
+    },
+    {
+      "transaction_id": "node_88700",
+      "cell": "HIGH_licit",
+      "tx_score": 0.8553469421681685,
+      "timestep": 20,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.997437596321106,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [GRAPH EVIDENCE OVERRIDE: 17 linked wallet(s) scored >= 0.9 (max 0.997); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_89357",
+      "cell": "HIGH_licit",
+      "tx_score": 0.7255280407200303,
+      "timestep": 20,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.6388533115386963,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 2 specifically mentions the obligation to report suspicious transactions regardless of amount or completion status, which matches the activity pattern.]"
+    },
+    {
+      "transaction_id": "node_89998",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9726896733407359,
+      "timestep": 20,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "sar",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9993923306465149,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction's high illicit score (0.9727) and the presence of linked wallets with similarly high scores suggest a potential violation of regulatory requirements. [GRAPH EVIDENCE OVERRIDE: 5 linked wallet(s) scored >= 0.9 (max 0.999); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_possible' to 'no_clear_violation'. Gate rationale: The SPECIFIC clause (Clause 3) does not imply a violation of any regulation, as it only describes the obligation to report suspicious transactions without specifying what constitutes suspicious activity.]"
+    },
+    {
+      "transaction_id": "node_105121",
+      "cell": "HIGH_licit",
+      "tx_score": 0.5195064385414947,
+      "timestep": 24,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9541643261909485,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [GRAPH EVIDENCE OVERRIDE: 1 linked wallet(s) scored >= 0.9 (max 0.954); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: The specific clause (Clause 3) does not imply a violation of any regulation, it only describes the obligation to report suspicious transactions.]"
+    },
+    {
+      "transaction_id": "node_105717",
+      "cell": "HIGH_licit",
+      "tx_score": 0.7340733059146477,
+      "timestep": 24,
+      "y": 1,
+      "verdict": "insufficient_evidence",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.8207328915596008,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": ""
+    },
+    {
+      "transaction_id": "node_106289",
+      "cell": "HIGH_licit",
+      "tx_score": 0.8522895120349564,
+      "timestep": 24,
+      "y": 1,
+      "verdict": "insufficient_evidence",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": null,
+      "graph_override_tools": [],
+      "n_malformed_citations": 0,
+      "reasoning": "Reasoner error: Reasoner failed to produce valid JSON after 2 attempts."
+    },
+    {
+      "transaction_id": "node_106841",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9905165382532668,
+      "timestep": 24,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "sar",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.984203040599823,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_106841 has an illicit score of 0.9905165382532668, indicating a high risk of money laundering or terrorist financing. According to FATF Recommendation 20 (Clause 1), financial institutions should seek to identify and verify the identity of the customer and beneficial owner when there is suspicion of money laundering or terrorist financing. Additionally, Clause 2 states that VASPs and other obliged entities must report suspicious transactions regardless of the amount or whether the transaction has completed. [GRAPH EVIDENCE OVERRIDE: 8 linked wallet(s) scored >= 0.9 (max 0.984); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_likely' to 'no_clear_violation'. Gate rationale: Clause 2 specifically mentions suspicious transactions and reporting requirements for VASPs, which matches the activity pattern of a transaction at timestep 24.]"
+    },
+    {
+      "transaction_id": "node_108084",
+      "cell": "HIGH_licit",
+      "tx_score": 0.5036075735810644,
+      "timestep": 24,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9119104146957397,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [GRAPH EVIDENCE OVERRIDE: 1 linked wallet(s) scored >= 0.9 (max 0.912); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: The SPECIFIC clause (Clause 3) does not imply a violation of any regulation, as it only describes the obligation to report suspicious transactions without specifying what constitutes suspicious activity.]"
+    },
+    {
+      "transaction_id": "node_108113",
+      "cell": "HIGH_licit",
+      "tx_score": 0.6756964684063812,
+      "timestep": 24,
+      "y": 1,
+      "verdict": "insufficient_evidence",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.8881969451904297,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": ""
+    },
+    {
+      "transaction_id": "node_117984",
+      "cell": "HIGH_licit",
+      "tx_score": 0.5432916213344425,
+      "timestep": 29,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.8610080480575562,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_118548",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9903847538063041,
+      "timestep": 29,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "sar",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9884457588195801,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "[FAITHFULNESS WARNING \u2014 1 citation(s) removed: quotes not found verbatim or via normalised match in retrieved clauses]\n\nThe transaction ID node_118548 has an illicit score of 0.9903847538063041, indicating a high risk. The retrieved clauses from FATF Guidance on Virtual Assets and VASPs (2021) provide guidelines for private sector entities to comply with AML/CFT obligations, including customer due diligence, record-keeping, and suspicious transaction reporting. [GRAPH EVIDENCE OVERRIDE: 12 linked wallet(s) scored >= 0.9 (max 0.988); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_likely' to 'no_clear_violation'. Gate rationale: The SPECIFIC clause (Clause 3) does not imply a violation of any regulation, as it only describes the obligation to report suspicious transactions once formed, regardless of the amount or completion status of the transaction.]"
+    },
+    {
+      "transaction_id": "node_126669",
+      "cell": "HIGH_licit",
+      "tx_score": 0.5625068162061453,
+      "timestep": 32,
+      "y": 1,
+      "verdict": "insufficient_evidence",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.995998203754425,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": ""
+    },
+    {
+      "transaction_id": "node_127491",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9634406059666177,
+      "timestep": 32,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9832364916801453,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [GRAPH EVIDENCE OVERRIDE: 2 linked wallet(s) scored >= 0.9 (max 0.983); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_128656",
+      "cell": "HIGH_licit",
+      "tx_score": 0.998851236610364,
+      "timestep": 32,
+      "y": 1,
+      "verdict": "violation_likely",
+      "flagged": true,
+      "confidence": 0.9,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.9687930941581726,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 1,
+      "reasoning": "The transaction ID node_128656 has been linked to other transactions with high illicit scores (node_126325 and node_129923). Additionally, the wallets involved in this transaction have high illicit scores as well. According to FATF Recommendation 20, financial institutions should seek to identify and verify the identity of customers and beneficial owners when there is suspicion of money laundering or terrorist financing."
+    },
+    {
+      "transaction_id": "node_129984",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9593818015011647,
+      "timestep": 32,
+      "y": 1,
+      "verdict": "violation_likely",
+      "flagged": true,
+      "confidence": 0.9,
+      "disposition": "sar",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.8539834022521973,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_129984 has an illicit score of 0.9593818015011647, indicating a high risk of money laundering or terrorist financing. The retrieved clauses from FATF 40 Recommendations (2025) and FinCEN CVC Advisory FIN-2019-A003 clearly state that financial institutions should seek to identify and verify the identity of customers and beneficial owners when there is suspicion of illicit activity."
+    },
+    {
+      "transaction_id": "node_132004",
+      "cell": "HIGH_licit",
+      "tx_score": 0.6296565498707871,
+      "timestep": 33,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.7,
+      "disposition": "monitor",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.9881910085678101,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_132004 has an illicit score of 0.6297 (medium confidence), indicating a potential suspicious activity. Clause 1 from FATF 40 Recommendations (2025) states that if a financial institution suspects transactions relate to money laundering or terrorist financing, it should seek to identify and verify the identity of the customer and beneficial owner, and make a suspicious transaction report (STR). This matches our query label agent_regulation_search."
+    },
+    {
+      "transaction_id": "node_137093",
+      "cell": "HIGH_licit",
+      "tx_score": 0.7044904588370857,
+      "timestep": 35,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.6338623762130737,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_138223",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9922494833658039,
+      "timestep": 35,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "sar",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9760441780090332,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_138223 has been flagged for suspicious activity with a high GNN score of 0.9922 and confidence level of high. The retrieved regulatory clauses indicate that financial institutions should seek to identify and verify the identity of customers and beneficial owners, and make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20. [GRAPH EVIDENCE OVERRIDE: 3 linked wallet(s) scored >= 0.9 (max 0.976); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_likely' to 'no_clear_violation'. Gate rationale: The SPECIFIC clause (Clause 3) does not imply a violation of any regulation, as it only describes the obligation to report suspicious transactions once formed.]"
+    },
+    {
+      "transaction_id": "node_138264",
+      "cell": "HIGH_licit",
+      "tx_score": 0.5806478327098931,
+      "timestep": 35,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.831498920917511,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_146823",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9000804446928444,
+      "timestep": 36,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9979665875434875,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [GRAPH EVIDENCE OVERRIDE: 15 linked wallet(s) scored >= 0.9 (max 0.998); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_153239",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9279504718242023,
+      "timestep": 38,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "sar",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9392824172973633,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The transaction ID node_153239 has been flagged with an illicit score of 0.9279504718242023, indicating a high risk of money laundering or terrorist financing. According to Clause 1 from FATF 40 Recommendations (2025), if a financial institution suspects transactions relate to money laundering or terrorist financing, it should seek to identify and verify the identity of the customer and beneficial owner, and make a suspicious transaction report (STR) to the financial intelligence unit (FIU). [GRAPH EVIDENCE OVERRIDE: 3 linked wallet(s) scored >= 0.9 (max 0.939); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_likely' to 'no_clear_violation'. Gate rationale: Clause 2 specifically mentions suspicious transactions and the obligation to report them, which is relevant to the activity described.]"
+    },
+    {
+      "transaction_id": "node_154221",
+      "cell": "HIGH_licit",
+      "tx_score": 0.986644326512407,
+      "timestep": 39,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.8742350339889526,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "[FAITHFULNESS WARNING \u2014 1 citation(s) removed: quotes not found verbatim or via normalised match in retrieved clauses]\n\nThe transaction ID node_154221 has a high GNN score of 0.9866 and is flagged as HIGH-RISK. The retrieved clauses from FATF 40 Recommendations (2025) and FinCEN SAR Narrative Guidance indicate that suspicious transactions should be reported to the financial intelligence unit (FIU). Clause [Clause 1] states that if a financial institution suspects money laundering or terrorist financing, it should seek to identify and verify the identity of the customer and beneficial owner, and make a suspicious transaction report (STR) to the FIU. Similarly, Clause [Clause 3] lists various patterns of suspicious activity, including unusual transactions among certain business types, unusually large numbers and/or volumes of wire transfers, and complex series of transactions indicative of layering activity. [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_likely' to 'no_clear_violation'. Gate rationale: Clause 2 specifically mentions suspicious transactions and reporting requirements for VASPs, but the activity description does not provide enough information to determine if a violation occurred.]"
+    },
+    {
+      "transaction_id": "node_161271",
+      "cell": "HIGH_licit",
+      "tx_score": 0.5651244081086823,
+      "timestep": 41,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9076530337333679,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [GRAPH EVIDENCE OVERRIDE: 1 linked wallet(s) scored >= 0.9 (max 0.908); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_167819",
+      "cell": "HIGH_licit",
+      "tx_score": 0.9856520566088969,
+      "timestep": 42,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "rule_gap",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9994579553604126,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [GRAPH EVIDENCE OVERRIDE: 6 linked wallet(s) scored >= 0.9 (max 0.999); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 2 specifically mentions suspicious transactions and the obligation to report them, which matches the activity pattern described.]"
+    },
+    {
+      "transaction_id": "node_168436",
+      "cell": "HIGH_licit",
+      "tx_score": 0.6353440891017147,
+      "timestep": 42,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.5627022981643677,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_152",
+      "cell": "LOW_licit",
+      "tx_score": 0.0025683951332856362,
+      "timestep": 1,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.15702638030052185,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "[FAITHFULNESS WARNING \u2014 1 citation(s) removed: quotes not found verbatim or via normalised match in retrieved clauses]\n\nThe retrieved regulatory clauses provide general guidance on AML/CFT obligations and suspicious transaction reporting, but do not directly address the specific behavior observed in this transaction."
+    },
+    {
+      "transaction_id": "node_419",
+      "cell": "LOW_licit",
+      "tx_score": 0.00010462885992959775,
+      "timestep": 1,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.2319144755601883,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_3225",
+      "cell": "LOW_licit",
+      "tx_score": 1.388889515462063e-05,
+      "timestep": 1,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.2764616906642914,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The investigation summary indicates a low GNN score and confidence, suggesting that the transaction is not highly suspicious. The retrieved regulatory clauses do not clearly apply to this specific transaction."
+    },
+    {
+      "transaction_id": "node_5136",
+      "cell": "LOW_licit",
+      "tx_score": 1.571293688826645e-09,
+      "timestep": 1,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.003882086370140314,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The retrieved regulatory clauses do not clearly support a violation of the regulations. The GNN score is low, indicating that the transaction does not have strong illicit signals. While some of the clauses mention suspicious activity and reporting requirements, they are too general to apply directly to this case."
+    },
+    {
+      "transaction_id": "node_12054",
+      "cell": "LOW_licit",
+      "tx_score": 1.494184317245229e-07,
+      "timestep": 2,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.01144502405077219,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The investigation summary indicates a low GNN score and confidence, placing the transaction in the CORE risk tier. The retrieved regulatory clauses do not clearly support a violation. Clause 1 suggests that financial institutions should seek to identify and verify the identity of customers and beneficial owners when suspicious transactions are suspected, but it does not specify any thresholds or examples matching this exact pattern. Clauses 2-5 discuss various aspects of anti-money laundering and combating the financing of terrorism (AML/CFT) regulations, but they do not directly apply to this transaction."
+    },
+    {
+      "transaction_id": "node_15628",
+      "cell": "LOW_licit",
+      "tx_score": 3.3208363295096213e-07,
+      "timestep": 3,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.037463150918483734,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: The SPECIFIC clause (Clause 2) does not apply to the given activity description, which only mentions a timestep of 3 without any suspicious transactions or patterns.]"
+    },
+    {
+      "transaction_id": "node_17708",
+      "cell": "LOW_licit",
+      "tx_score": 1.8347293838290704e-05,
+      "timestep": 3,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.26749902963638306,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While they provide general guidance on suspicious activity and virtual assets, they do not directly describe this specific transaction or its characteristics."
+    },
+    {
+      "transaction_id": "node_24961",
+      "cell": "LOW_licit",
+      "tx_score": 6.140787644646815e-09,
+      "timestep": 5,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.036603569984436035,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_28615",
+      "cell": "LOW_licit",
+      "tx_score": 2.0255477820798651e-13,
+      "timestep": 5,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.011343186800377983,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The investigation summary indicates a low GNN score and confidence, suggesting that the transaction may not be suspicious. The retrieved regulatory clauses do not clearly apply to this specific situation."
+    },
+    {
+      "transaction_id": "node_29460",
+      "cell": "LOW_licit",
+      "tx_score": 7.0682008344172186e-06,
+      "timestep": 5,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.36293825507164,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The retrieved regulatory clauses do not clearly support a violation of the regulations. While some clauses mention suspicious transaction reporting and customer due diligence, they do not directly apply to this specific transaction."
+    },
+    {
+      "transaction_id": "node_29720",
+      "cell": "LOW_licit",
+      "tx_score": 7.871033088807982e-06,
+      "timestep": 5,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.3128963112831116,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The investigation summary indicates a low GNN score and confidence, which suggests that the transaction may not be suspicious. The retrieved regulatory clauses do not clearly apply to this situation."
+    },
+    {
+      "transaction_id": "node_29748",
+      "cell": "LOW_licit",
+      "tx_score": 1.6890670848610503e-07,
+      "timestep": 5,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.05877102538943291,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The investigation summary indicates a low GNN score and confidence, suggesting that the transaction may not be suspicious. The retrieved regulatory clauses do not clearly apply to this situation."
+    },
+    {
+      "transaction_id": "node_30469",
+      "cell": "LOW_licit",
+      "tx_score": 0.01844166777602749,
+      "timestep": 5,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.8598017692565918,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 2 specifically mentions suspicious transactions in relation to ML/TF, but the activity description does not provide enough information to determine if it violates a regulation.]"
+    },
+    {
+      "transaction_id": "node_44757",
+      "cell": "LOW_licit",
+      "tx_score": 0.003194490009028601,
+      "timestep": 8,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.7212618589401245,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_46402",
+      "cell": "LOW_licit",
+      "tx_score": 3.7216121165166544e-08,
+      "timestep": 9,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.0677289217710495,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The retrieved regulatory clauses do not clearly support a violation of financial regulations for this transaction. While the clauses mention suspicious activity and reporting requirements, they do not specifically address the behavior observed in this transaction."
+    },
+    {
+      "transaction_id": "node_47779",
+      "cell": "LOW_licit",
+      "tx_score": 0.030080958583044208,
+      "timestep": 9,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9132525324821472,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [GRAPH EVIDENCE OVERRIDE: 2 linked wallet(s) scored >= 0.9 (max 0.913); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_49081",
+      "cell": "LOW_licit",
+      "tx_score": 1.2892113930694182e-11,
+      "timestep": 9,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.6970309019088745,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 2 specifically mentions suspicious transactions and reporting requirements for VASPs, but the activity description does not provide enough context to determine if it violates a regulation.]"
+    },
+    {
+      "transaction_id": "node_58002",
+      "cell": "LOW_licit",
+      "tx_score": 1.383088359158437e-05,
+      "timestep": 11,
+      "y": 1,
+      "verdict": "insufficient_evidence",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": null,
+      "graph_override_tools": [],
+      "n_malformed_citations": 0,
+      "reasoning": "Reasoner error: Reasoner failed to produce valid JSON after 2 attempts."
+    },
+    {
+      "transaction_id": "node_68227",
+      "cell": "LOW_licit",
+      "tx_score": 0.002113017657382888,
+      "timestep": 13,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.21526286005973816,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The GNN score is very low (0.0021), indicating a weak signal for illicit activity. The retrieved clauses do not provide clear grounds for a violation, and the narrative material does not support a specific regulatory threshold."
+    },
+    {
+      "transaction_id": "node_85198",
+      "cell": "LOW_licit",
+      "tx_score": 0.12409579037216482,
+      "timestep": 19,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.21236273646354675,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 2 specifically describes the obligation to report suspicious transactions regardless of amount or completion status, but does not indicate that this transaction is suspicious.]"
+    },
+    {
+      "transaction_id": "node_91077",
+      "cell": "LOW_licit",
+      "tx_score": 0.00834773529854534,
+      "timestep": 21,
+      "y": 1,
+      "verdict": "violation_possible",
+      "flagged": true,
+      "confidence": 0.6,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": true,
+      "max_wallet_illicit": 0.9594029188156128,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [GRAPH EVIDENCE OVERRIDE: 3 linked wallet(s) scored >= 0.9 (max 0.959); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: None of the clauses provide specific evidence that this activity violates a regulation.]"
+    },
+    {
+      "transaction_id": "node_95436",
+      "cell": "LOW_licit",
+      "tx_score": 1.1252420445233648e-06,
+      "timestep": 22,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.030407145619392395,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_96276",
+      "cell": "LOW_licit",
+      "tx_score": 9.73956374116881e-06,
+      "timestep": 22,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.6413496732711792,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The investigation summary indicates a GNN score of 0.0000 with low confidence, placing the transaction in the CORE risk tier. The retrieved regulatory clauses do not directly address this specific transaction or provide clear evidence of a violation."
+    },
+    {
+      "transaction_id": "node_103180",
+      "cell": "LOW_licit",
+      "tx_score": 2.7436662227137645e-05,
+      "timestep": 23,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.15197940170764923,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The retrieved regulatory clauses do not clearly support a violation of the regulations. The GNN score is low, indicating that the transaction does not have strong signals for illicit activity."
+    },
+    {
+      "transaction_id": "node_104255",
+      "cell": "LOW_licit",
+      "tx_score": 2.541661831794489e-07,
+      "timestep": 24,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.09742263704538345,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The retrieved regulatory clauses do not clearly describe the specific pattern of activity observed in this transaction. While Clause 3 mentions suspicious transactions and reporting, it does not specify a threshold for what constitutes a suspicious transaction. The other clauses are either too general or unrelated to the specific query label."
+    },
+    {
+      "transaction_id": "node_107226",
+      "cell": "LOW_licit",
+      "tx_score": 0.0002378584116496533,
+      "timestep": 24,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "cluster_membership",
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.8763598203659058,
+      "graph_override_tools": [
+        "expand_counterparties",
+        "cluster_membership"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 2 is the only specific clause and it does not imply a violation of any regulation.]"
+    },
+    {
+      "transaction_id": "node_113276",
+      "cell": "LOW_licit",
+      "tx_score": 0.009847148392156769,
+      "timestep": 26,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.0016459606122225523,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_119950",
+      "cell": "LOW_licit",
+      "tx_score": 0.28522425615382757,
+      "timestep": 29,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.14884822070598602,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    },
+    {
+      "transaction_id": "node_128610",
+      "cell": "LOW_licit",
+      "tx_score": 4.99979445346754e-07,
+      "timestep": 32,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "step_limit_reached",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.8364364504814148,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 2 specifically mentions suspicious transactions and reporting requirements for VASPs and obliged entities, but the activity description does not provide enough context to determine if it violates a regulation.]"
+    },
+    {
+      "transaction_id": "node_133502",
+      "cell": "LOW_licit",
+      "tx_score": 0.0004513838927774813,
+      "timestep": 34,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.0889575332403183,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The GNN score is very low (0.0005), indicating a weak signal for illicit activity. The retrieved clauses do not clearly support a violation, and the narrative material in Clause 3 does not provide sufficient grounds for a verdict."
+    },
+    {
+      "transaction_id": "node_136032",
+      "cell": "LOW_licit",
+      "tx_score": 0.0029450174625615735,
+      "timestep": 35,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.3,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "stop_reason": "tool_budget_exhausted",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.0888632982969284,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While Clause 1 suggests that financial institutions should seek to identify and verify the identity of customers and beneficial owners, it does not specify any threshold for suspicious activity. Clause 2 mentions the risk-based approach to virtual assets, but does not directly apply to this transaction. Clauses 3 and 4 describe general principles for reporting suspicious transactions, but do not provide specific guidance on this case."
+    },
+    {
+      "transaction_id": "node_137015",
+      "cell": "LOW_licit",
+      "tx_score": 0.0017088407982190047,
+      "timestep": 35,
+      "y": 1,
+      "verdict": "no_clear_violation",
+      "flagged": false,
+      "confidence": 0.0,
+      "disposition": "clear",
+      "tools_used": [
+        "expand_counterparties"
+      ],
+      "stop_reason": "controller_failure",
+      "graph_override_fired": false,
+      "max_wallet_illicit": 0.7536752820014954,
+      "graph_override_tools": [
+        "expand_counterparties"
+      ],
+      "n_malformed_citations": 0,
+      "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]"
+    }
+  ]
+}

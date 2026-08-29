@@ -1,0 +1,300 @@
+[
+  {
+    "transaction_id": "node_120376",
+    "assessment": {
+      "transaction_id": "node_120376",
+      "verdict": "violation_possible",
+      "confidence": 0.6,
+      "citations": [
+        {
+          "regulation": "FATF 40 Recommendations",
+          "document": "FATF_40_Recommendations.pdf",
+          "quoted_clause": "If, during the establishment or course of the customer relationship, or when conducting occasional transactions, a financial institution suspects that transactions relate to money laundering or terrorist financing, then the institution should: (a) normally seek to identify and verify the identity of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply; and (b) make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+          "why_it_applies": "The transaction has a high illicit score and is linked to wallets with high illicit scores, indicating suspicious activity.",
+          "matched_patterns": [
+            "agent_regulation_search"
+          ],
+          "faithfulness_verified": true,
+          "faithfulness_method": "normalised"
+        }
+      ],
+      "reasoning": "The transaction is likely a violation due to the high illicit score and the presence of suspicious activity. Clause 4 from the FATF 40 Recommendations (2025) explicitly states that a financial institution should seek to identify and verify the identity of the customer and the beneficial owner, and make a suspicious transaction report (STR) to the financial intelligence unit (FIU) if they suspect transactions relate to money laundering or terrorist financing. This directly applies to the transaction in question, which has a high illicit score and is linked to wallets with high illicit scores. [SINGLE-WALLET 0.90 GRAPH EVIDENCE OVERRIDE: max linked-wallet score 0.942 met threshold 0.90; verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, corroborated graph structure, and not dataset labels or clause text.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'violation_likely' to 'no_clear_violation'. Gate rationale: None of the clauses provide specific evidence of a violation for the described pattern of financial activity.]",
+      "retrieved_clauses_used": [
+        {
+          "source": "FATF Guidance on Virtual Assets and VASPs (2021)  [query: agent_regulation_search]",
+          "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+          "page": 5,
+          "text": "UPDATED GUIDANCE: A RISK-BASED APPROACH TO VIRTUAL ASSETS AND VIRTUAL ASSET SERVICE PROVIDERS \uf07c 3 AEC Anonymity-Enhanced Cryptocurrency AML Anti-Money Laundering CDD Customer Due Diligence CFT Countering the Financing of Terrorism CPF Counter-proliferation financing DApp Decentralised or distributed application DeFi Decentralised finance DNFBP Designated Non-Financial Business and Profession EDD Enhanced due diligence ICO Initial Coin Offering FIU Financial intelligence unit MSB Money Services Business MVTS Money or Value Transfer Service PEP Politically exposed person PF Proliferation financing STR Suspicious transaction report VASP Virtual Asset Service Provider",
+          "score": 1.0,
+          "raw_relevance": 1.7163054943084717
+        },
+        {
+          "source": "FATF Guidance on Virtual Assets and VASPs (2021)  [query: agent_regulation_search]",
+          "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+          "page": 11,
+          "text": "11. The Guidance also is intended to help private sector entities seeking to engage in VA activities or operations as defined in the FATF Glossary to better understand their AML/CFT obligations and how they can effectively comply with the FATF requirements. It provides guidelines to countries, competent authorities, and industry for the design and implementat ion of a risk -based AML/CFT regulatory and supervisory framework for VA activities and VASPs, including the application of preventive measures su ch as customer due diligence , record -keeping, and suspicious transaction reporting, among other measures. 12.",
+          "score": 0.9545634125184964,
+          "raw_relevance": 1.3819198608398438
+        },
+        {
+          "source": "FATF Guidance on Virtual Assets and VASPs (2021)  [query: agent_regulation_search]",
+          "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+          "page": 6,
+          "text": "In June 2019, the FATF adopted an Interpretive Note to Recommendation 15 to further clarify how the FATF requirements should apply in relation to VAs and VASPs, in particular with regard to the application of the risk-based approach to VA activities or operations and VASPs; supervision or monitoring of VASPs for AML/CFT purposes; licensing or registration; preventive measures, such as customer due diligence, recordkeeping, and suspicious transaction reporting, among others; sanctions and other enforcement measures; and international co-operation.",
+          "score": 0.7749610189025521,
+          "raw_relevance": 0.06015554070472717
+        },
+        {
+          "source": "FATF 40 Recommendations (2025)  [query: agent_regulation_search]",
+          "document": "FATF_40_Recommendations.pdf",
+          "page": 67,
+          "text": "A. CUSTOMER DUE DILIGENCE AND TIPPING-OFF 1. If, during the establishment or course of the customer relationship, or when conducting occasional transactions, a financial institution suspects that transactions relate to money laundering or terrorist financing, then the institution should: (a) normally seek to identify and verify the identity 34 of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply; and (b) make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20. 2.",
+          "score": 0.7602822702621931,
+          "raw_relevance": -0.04787111654877663
+        },
+        {
+          "source": "FATF Guidance on Virtual Assets and VASPs (2021)  [query: agent_regulation_search]",
+          "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+          "page": 89,
+          "text": "The processes that VASPs and other obliged entities put in place to escalate their suspicions and ultimately report to the FIU should reflect this. While VASPs and other obliged entities can apply the policies and processes that lead them to form a suspicion on a risk-sensitive basis, they should report their ML/TF suspicions once formed and regardless of the amount of the transaction or whether the transaction has completed. The obligation for VASPs and other obliged entities to report suspicious transactions is therefore not risk -based, nor does the act of reporting discharge them from their other AML/CFT obligations.",
+          "score": 0.6664579926638109,
+          "raw_relevance": -0.7383607029914856
+        }
+      ],
+      "retrieval_metadata": {
+        "mode": "agent",
+        "react": {
+          "stop_reason": "controller_failure",
+          "tool_calls_used": 3,
+          "max_steps": 6,
+          "max_tool_calls": 5,
+          "law_searched": true,
+          "depth_required": true,
+          "depth_complete": true,
+          "depth_tools_used": [
+            "wallet_history"
+          ],
+          "shallow_stop": false,
+          "flow_required": false,
+          "flow_complete": false,
+          "flow_missed": false
+        },
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9415020942687988,
+        "graph_evidence_score": 0.6928,
+        "graph_evidence_policy_version": "single_wallet_090_v1",
+        "graph_evidence_policy_enabled": true,
+        "graph_evidence_assessment": {
+          "eligible": true,
+          "policy_version": "single_wallet_090_v1",
+          "evidence_score": 0.6928,
+          "score_threshold": 0.65,
+          "wallet_threshold": 0.9,
+          "max_wallet_illicit": 0.9415020942687988,
+          "risky_wallet_count": 2,
+          "multiple_risky_wallets": true,
+          "flow_strength": 0.0,
+          "history_strength": 0.5,
+          "strong_wallet_route": true,
+          "structural_route": false,
+          "tools": [
+            "expand_counterparties",
+            "wallet_history"
+          ],
+          "label_derived_fields_ignored": true
+        },
+        "graph_override_tools": [
+          "expand_counterparties",
+          "wallet_history"
+        ],
+        "n_malformed_citations": 0
+      }
+    },
+    "trace": {
+      "transaction_id": "node_120376",
+      "mode": "agent",
+      "steps": [
+        {
+          "step_index": 1,
+          "thought": "Controller fallback: begin with first-hop graph discovery.",
+          "tool": "expand_counterparties",
+          "arguments": {
+            "tx_id": "node_120376"
+          },
+          "observation": {
+            "transaction_id": "node_120376",
+            "upstream_transactions": [
+              {
+                "transaction_id": "node_120375",
+                "timestep": 29,
+                "illicit_score": 0.99966787104814
+              }
+            ],
+            "downstream_transactions": [
+              {
+                "transaction_id": "node_116549",
+                "timestep": 29,
+                "illicit_score": 0.9996902602573847
+              }
+            ],
+            "linked_wallets": [
+              {
+                "address": "37kZsDq4Y8GqDnGTHsR6dihaW8LzW529CZ",
+                "illicit_score": 0.9415020942687988
+              },
+              {
+                "address": "39sfuA8pY4UfybgEZi7uvA13jkGzZpsg5K",
+                "illicit_score": 0.94086754322052
+              }
+            ],
+            "data_quality": {
+              "low_reliability_timestep": false,
+              "tx_score_available": true,
+              "wallet_score_available": true
+            }
+          },
+          "status": "ok",
+          "policy_confidence": 0.0
+        },
+        {
+          "step_index": 2,
+          "thought": "Depth safeguard: inspect the highest-risk discovered wallet before stopping. Controller fallback was used.",
+          "tool": "wallet_history",
+          "arguments": {
+            "address": "37kZsDq4Y8GqDnGTHsR6dihaW8LzW529CZ"
+          },
+          "observation": {
+            "address": "37kZsDq4Y8GqDnGTHsR6dihaW8LzW529CZ",
+            "illicit_score": 0.9415020942687988,
+            "activity": {
+              "raw_features": {
+                "feat_0": 29.0,
+                "feat_1": 0.0,
+                "feat_2": 1.0,
+                "feat_3": 447651.0,
+                "feat_4": 447651.0,
+                "feat_5": 0.0,
+                "feat_6": 1.0,
+                "feat_7": 0.0,
+                "feat_8": 447651.03125,
+                "feat_9": 0.9999999403953552,
+                "feat_10": 0.002666473388671875,
+                "feat_11": 0.002666473388671875,
+                "feat_12": 0.002666950225830078,
+                "feat_13": 0.002666950225830078,
+                "feat_14": 0.002666950225830078,
+                "feat_15": 0.0,
+                "feat_16": 0.0,
+                "feat_17": 0.0,
+                "feat_18": 0.0,
+                "feat_19": 0.0
+              },
+              "n_linked_transactions": 1,
+              "first_timestep_seen": 29,
+              "last_timestep_seen": 29
+            },
+            "linked_transactions": [
+              "node_120376"
+            ],
+            "data_quality": {
+              "low_reliability_timestep": false,
+              "tx_score_available": true,
+              "wallet_score_available": true
+            }
+          },
+          "status": "ok",
+          "policy_confidence": 0.0
+        },
+        {
+          "step_index": 3,
+          "thought": "Controller fallback: gather required legal grounding.",
+          "tool": "search_regulations",
+          "arguments": {
+            "query": "What AML suspicious activity reporting, customer due diligence, and transaction-monitoring obligations apply to a cryptocurrency transaction scored 1.00, considering evidence gathered through expand_counterparties, wallet_history?",
+            "k": 5
+          },
+          "observation": {
+            "clauses": [
+              {
+                "source": "FATF Guidance on Virtual Assets and VASPs (2021)  [query: agent_regulation_search]",
+                "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+                "page": 5,
+                "text": "UPDATED GUIDANCE: A RISK-BASED APPROACH TO VIRTUAL ASSETS AND VIRTUAL ASSET SERVICE PROVIDERS \uf07c 3 AEC Anonymity-Enhanced Cryptocurrency AML Anti-Money Laundering CDD Customer Due Diligence CFT Countering the Financing of Terrorism CPF Counter-proliferation financing DApp Decentralised or distributed application DeFi Decentralised finance DNFBP Designated Non-Financial Business and Profession EDD Enhanced due diligence ICO Initial Coin Offering FIU Financial intelligence unit MSB Money Services Business MVTS Money or Value Transfer Service PEP Politically exposed person PF Proliferation financing STR Suspicious transaction report VASP Virtual Asset Service Provider",
+                "score": 1.0,
+                "raw_relevance": 1.7163054943084717
+              },
+              {
+                "source": "FATF Guidance on Virtual Assets and VASPs (2021)  [query: agent_regulation_search]",
+                "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+                "page": 11,
+                "text": "11. The Guidance also is intended to help private sector entities seeking to engage in VA activities or operations as defined in the FATF Glossary to better understand their AML/CFT obligations and how they can effectively comply with the FATF requirements. It provides guidelines to countries, competent authorities, and industry for the design and implementat ion of a risk -based AML/CFT regulatory and supervisory framework for VA activities and VASPs, including the application of preventive measures su ch as customer due diligence , record -keeping, and suspicious transaction reporting, among other measures. 12.",
+                "score": 0.9545634125184964,
+                "raw_relevance": 1.3819198608398438
+              },
+              {
+                "source": "FATF 40 Recommendations (2025)  [query: agent_regulation_search]",
+                "document": "FATF_40_Recommendations.pdf",
+                "page": 67,
+                "text": "A. CUSTOMER DUE DILIGENCE AND TIPPING-OFF 1. If, during the establishment or course of the customer relationship, or when conducting occasional transactions, a financial institution suspects that transactions relate to money laundering or terrorist financing, then the institution should: (a) normally seek to identify and verify the identity 34 of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply; and (b) make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20. 2.",
+                "score": 0.7602822702621931,
+                "raw_relevance": -0.04787111654877663
+              },
+              {
+                "source": "FATF Guidance on Virtual Assets and VASPs (2021)  [query: agent_regulation_search]",
+                "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+                "page": 6,
+                "text": "In June 2019, the FATF adopted an Interpretive Note to Recommendation 15 to further clarify how the FATF requirements should apply in relation to VAs and VASPs, in particular with regard to the application of the risk-based approach to VA activities or operations and VASPs; supervision or monitoring of VASPs for AML/CFT purposes; licensing or registration; preventive measures, such as customer due diligence, recordkeeping, and suspicious transaction reporting, among others; sanctions and other enforcement measures; and international co-operation.",
+                "score": 0.7749610189025521,
+                "raw_relevance": 0.06015554070472717
+              },
+              {
+                "source": "FATF Guidance on Virtual Assets and VASPs (2021)  [query: agent_regulation_search]",
+                "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+                "page": 89,
+                "text": "The processes that VASPs and other obliged entities put in place to escalate their suspicions and ultimately report to the FIU should reflect this. While VASPs and other obliged entities can apply the policies and processes that lead them to form a suspicion on a risk-sensitive basis, they should report their ML/TF suspicions once formed and regardless of the amount of the transaction or whether the transaction has completed. The obligation for VASPs and other obliged entities to report suspicious transactions is therefore not risk -based, nor does the act of reporting discharge them from their other AML/CFT obligations.",
+                "score": 0.6664579926638109,
+                "raw_relevance": -0.7383607029914856
+              }
+            ],
+            "n_unique_clauses_total": 5
+          },
+          "status": "ok",
+          "policy_confidence": 0.0
+        },
+        {
+          "step_index": 4,
+          "thought": "Controller could not produce a valid next action.",
+          "tool": "finish",
+          "arguments": {},
+          "observation": {
+            "error": "Unable to serialize unknown type: <class 'numpy.int64'>"
+          },
+          "status": "error",
+          "policy_confidence": 0.0
+        }
+      ],
+      "stop_reason": "controller_failure",
+      "max_steps": 6,
+      "max_tool_calls": 5,
+      "tool_calls_used": 3,
+      "unique_tools_used": [
+        "expand_counterparties",
+        "search_regulations",
+        "wallet_history"
+      ]
+    },
+    "disposition": "sar",
+    "router_decision": {
+      "transaction_id": "node_120376",
+      "path": "A",
+      "report_kind": "full_sar",
+      "needs_report": true,
+      "low_reliability": false,
+      "rule_match": true,
+      "suspicion_score": 0.9997074401883544,
+      "verdict": "violation_possible",
+      "n_citations": 1,
+      "rationale": "score=0.9997 (>= 0.7 threshold), verdict=violation_possible, n_verified_citations=1 (rule_match=True) => path A -> full_sar"
+    }
+  }
+]

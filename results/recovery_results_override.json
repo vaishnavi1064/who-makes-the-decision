@@ -1,0 +1,2150 @@
+{
+  "seed": 42,
+  "n_per_stratum": 20,
+  "flag_verdicts": [
+    "violation_likely",
+    "violation_possible"
+  ],
+  "arms": {
+    "arm_A_full_investigation": "agent \u2014 full ReAct investigation (can gather wallet-graph evidence via tools)",
+    "arm_B_singleshot_txonly": "single_pass \u2014 plain gated Agent 2 on the tx alone (single-shot, no investigation)"
+  },
+  "framing_note": "delta = full investigation vs single-shot tx-only compliance, NOT tools-on-vs-off; both arms get identical tx-only input",
+  "model": "llama3.1:8b",
+  "max_steps": 6,
+  "max_tool_calls": 5,
+  "plan": {
+    "walletgat_caught_true": {
+      "available": 968,
+      "taken": 20
+    },
+    "walletgat_caught_false": {
+      "available": 178,
+      "taken": 20
+    }
+  },
+  "metrics": {
+    "n_results": 40,
+    "n_complete_both_arms": 40,
+    "overall": {
+      "n": 40,
+      "arm_A_full_investigation": {
+        "n": 40,
+        "recovered": 18,
+        "rate": 0.45
+      },
+      "arm_B_singleshot_txonly": {
+        "n": 40,
+        "recovered": 1,
+        "rate": 0.025
+      },
+      "delta_recovered": 17,
+      "delta_rate": 0.425,
+      "recovered_by_investigation_only": 17,
+      "lost_by_investigation_only": 0
+    },
+    "by_walletgat_caught": {
+      "true": {
+        "n": 20,
+        "arm_A_full_investigation": {
+          "n": 20,
+          "recovered": 16,
+          "rate": 0.8
+        },
+        "arm_B_singleshot_txonly": {
+          "n": 20,
+          "recovered": 1,
+          "rate": 0.05
+        },
+        "delta_recovered": 15,
+        "delta_rate": 0.75,
+        "recovered_by_investigation_only": 15,
+        "lost_by_investigation_only": 0
+      },
+      "false": {
+        "n": 20,
+        "arm_A_full_investigation": {
+          "n": 20,
+          "recovered": 2,
+          "rate": 0.1
+        },
+        "arm_B_singleshot_txonly": {
+          "n": 20,
+          "recovered": 0,
+          "rate": 0.0
+        },
+        "delta_recovered": 2,
+        "delta_rate": 0.1,
+        "recovered_by_investigation_only": 2,
+        "lost_by_investigation_only": 0
+      }
+    },
+    "tx_only_baseline_recovered": 0,
+    "tx_only_baseline_note": "all cases are low-tx-score by construction, so a tx-only scorer flags 0 \u2014 the comparison floor beneath BOTH arms"
+  },
+  "results": [
+    {
+      "tx_id": "node_13997",
+      "tx_index": 13997,
+      "tx_score": 0.006271,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While there are some general guidelines and examples, they do not directly apply to this specific transaction. [GRAPH EVIDENCE OVERRIDE: 4 linked wallet(s) scored >= 0.9 (max 0.934); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.934116542339325,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they are either too general or do not specify any thresholds or requirements that would be relevant to this transaction.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_16041",
+      "tx_index": 16041,
+      "tx_score": 0.017929,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted",
+        "reasoning": " [GRAPH EVIDENCE OVERRIDE: 5 linked wallet(s) scored >= 0.9 (max 0.963); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 3 specifically describes a suspicious transaction reporting obligation that applies to VASPs and obliged entities, but the activity described does not match this specific scenario.]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9625881314277649,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While there are several clauses related to suspicious activity reporting and customer due diligence, none of them directly apply to this transaction based on the investigation summary.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_16648",
+      "tx_index": 16648,
+      "tx_score": 0.473726,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 3,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "monitor",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted",
+        "reasoning": "The investigation summary indicates an ELEVATED risk tier with a GNN score of 0.4737, but the retrieved regulatory clauses do not provide clear grounds for a violation. Clause 1 and Clause 2 from FATF Guidance on Virtual Assets and VASPs (2021) discuss general AML/CFT obligations and preventive measures, but they do not directly apply to this transaction. Clause 3 mentions suspicious transaction reporting, but it does not specify any thresholds or examples that match the evidence. Clause 4 from FinCEN SAR Narrative Guidance lists common patterns of suspicious activity, but these are qualitative descriptions rather than regulatory requirements. Clause 5 from FinCEN CVC Advisory FIN-2019-A003 (2019) encourages communication among AML departments, but it does not provide any specific guidance on this transaction. [GRAPH EVIDENCE OVERRIDE: 5 linked wallet(s) scored >= 0.9 (max 0.931); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.]",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation",
+            "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+            "quoted_clause": "The Guidance also is intended to help private sector entities seeking to engage in VA activities or operations as defined in the FATF Glossary to better understand their AML/CFT obligations and how they can effectively comply with the FATF requirements.",
+            "why_it_applies": "This clause provides general guidance on AML/CFT obligations, but it does not directly apply to this transaction.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "FinCEN SAR Narrative Guidance",
+            "document": "FinCEN_SAR_Narrative_Guidance.pdf",
+            "quoted_clause": "Examples of some common patterns of suspicious activity are:",
+            "why_it_applies": "This clause lists qualitative descriptions of suspicious activity, but it does not provide any specific regulatory requirements.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9311890602111816,
+        "graph_override_tools": [
+          "expand_counterparties",
+          "cluster_membership"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "[FAITHFULNESS WARNING \u2014 1 citation(s) removed: quotes not found verbatim or via normalised match in retrieved clauses]\n\nThe investigation summary indicates an ELEVATED risk tier with a GNN score of 0.4737, but the retrieved regulatory clauses do not clearly support a violation. While some clauses discuss suspicious activity reporting and illicit transactions, they do not directly apply to this specific transaction.",
+        "citations": [
+          {
+            "regulation": "FinCEN CVC Advisory FIN-2019-A003",
+            "document": "FinCEN_Crypto_SAR_Guidance.pdf",
+            "quoted_clause": "A financial institution is required to file a SAR if it knows, suspects, or has reason to suspect a transaction conducted or attempted by, at, or through the financial institution involves funds derived from illegal activity...",
+            "why_it_applies": "This clause discusses the general requirement for filing a SAR in cases of suspected illicit activity, but it does not provide a clear threshold or example that applies to this specific transaction.",
+            "matched_patterns": [
+              "transaction_monitoring_alert"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "normalised"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_44689",
+      "tx_index": 44689,
+      "tx_score": 0.370981,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While they provide general guidance on customer due diligence, suspicious transaction reporting, and anti-money laundering obligations, they do not directly address the specific behavior observed in this transaction. [GRAPH EVIDENCE OVERRIDE: 6 linked wallet(s) scored >= 0.9 (max 0.995); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9954286813735962,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_46697",
+      "tx_index": 46697,
+      "tx_score": 0.474064,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "monitor",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "The investigation summary indicates an ELEVATED risk tier with a GNN score of 0.4741, but the retrieved regulatory clauses do not clearly support a violation. Clause 1 from FATF 40 Recommendations (2025) mentions suspicious transaction reporting, but it does not directly apply to this case. Clauses 2 and 3 from FATF Guidance on Virtual Assets and VASPs (2021) and FinCEN SAR Narrative Guidance respectively provide general guidance on suspicious activity, but they do not specifically address the behavior observed in this investigation. [GRAPH EVIDENCE OVERRIDE: 3 linked wallet(s) scored >= 0.9 (max 0.994); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.]",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "should: (a) normally seek to identify and verify the identity of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply;",
+            "why_it_applies": "This clause provides general guidance on customer due diligence, but it does not directly address the suspicious activity observed in this investigation.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "normalised"
+          },
+          {
+            "regulation": "FATF Guidance on Virtual Assets and VASPs",
+            "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+            "quoted_clause": "While VASPs and other obliged entities can apply the policies and processes that lead them to form a suspicion on a risk-sensitive basis, they should report their ML/TF suspicions once formed and regardless of the amount of the transaction or whether the transaction has completed.",
+            "why_it_applies": "This clause provides general guidance on suspicious activity reporting, but it does not specifically address the behavior observed in this investigation.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "FinCEN SAR Narrative Guidance",
+            "document": "FinCEN_SAR_Narrative_Guidance.pdf",
+            "quoted_clause": "Examples of some common patterns of suspicious activity are: \u2022 a lack of evidence of legitimate business activity, or any business operations at all, undertaken by many of the parties to the transaction(s);",
+            "why_it_applies": "This clause provides general guidance on suspicious activity, but it does not specifically address the behavior observed in this investigation.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.993627667427063,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "monitor",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The transaction is flagged for elevated risk and multiple clauses suggest suspicious activity reporting obligations. Clause 1 from FinCEN CVC Advisory FIN-2019-A003 (2019) explicitly states that a financial institution must file a SAR if it suspects a transaction involves funds derived from illegal activity, which matches the query label [query: transaction_monitoring_alert]. Additionally, Clause 6 from FATF 40 Recommendations (2025) requires institutions to make an STR when suspecting money laundering or terrorist financing, further supporting this verdict.",
+        "citations": [
+          {
+            "regulation": "FinCEN CVC Advisory FIN-2019-A003",
+            "document": "FinCEN_Crypto_SAR_Guidance.pdf",
+            "quoted_clause": "A financial institution is required to file a SAR if it knows, suspects, or has reason to suspect a transaction conducted or attempted by, at, or through the financial institution involves funds derived from illegal activity, or attempts to disguise funds derived from illegal activity;",
+            "why_it_applies": "The transaction's elevated risk and suspicious activity flags match this clause's description of SAR obligations.",
+            "matched_patterns": [
+              "transaction_monitoring_alert"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "FATF 40 Recommendations",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If, during the establishment or course of the customer relationship, or when conducting occasional transactions, a financial institution suspects that transactions relate to money laundering or terrorist financing, then the institution should: (a) normally seek to identify and verify the identity 34 of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply;",
+            "why_it_applies": "This clause's requirement for STRs when suspecting money laundering or terrorist financing supports the verdict.",
+            "matched_patterns": [
+              "transaction_monitoring_alert"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_50181",
+      "tx_index": 50181,
+      "tx_score": 0.35882,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While Clause 1 mentions that VASPs and other obliged entities should report suspicious transactions regardless of the amount, it does not specify any specific thresholds or amounts that would trigger reporting. Similarly, Clause 2 requires financial institutions to file a SAR if they suspect a transaction involves funds derived from illegal activity, but it does not provide any guidance on how to determine whether a transaction is suspicious. The other clauses do not directly address the issue of reporting suspicious transactions. [GRAPH EVIDENCE OVERRIDE: 1 linked wallet(s) scored >= 0.9 (max 0.993); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9931356310844421,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. Clauses 1, 3, and 7 describe situations where a financial institution should file a SAR, but they do not specify any threshold or amount that would trigger this requirement. Clause 2 describes a situation where an obliged entity can rely on a third party to perform CDD, but it does not mention the specific circumstances of this transaction.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If, during the establishment or course of the customer relationship, or when conducting occasional transactions, a financial institution suspects that transactions relate to money laundering or terrorist financing, then the institution should: (a) normally seek to identify and verify the identity 34 of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply; and (b) make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+            "why_it_applies": "This clause describes a situation where a financial institution should file a SAR, but it does not specify any threshold or amount that would trigger this requirement.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_54694",
+      "tx_index": 54694,
+      "tx_score": 0.307099,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "The retrieved clauses do not clearly support a violation of financial regulations for this transaction. The GNN score is low, indicating that the risk tier is CORE. While some clauses mention suspicious activity reporting and illicit transactions, they do not directly apply to this specific case. [GRAPH EVIDENCE OVERRIDE: 9 linked wallet(s) scored >= 0.9 (max 0.985); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9852821230888367,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The GNN score is low (0.3071) and the risk tier is CORE, indicating a basic SAR/CDD query. While several clauses address suspicious activity reporting and customer due diligence, they do not clearly apply to this transaction.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects or has reasonable grounds to suspect that funds are the proceeds of a criminal activity, or are related to terrorist financing, it should be required, by law, to report promptly its suspicions to the financial intelligence unit (FIU). 21.",
+            "why_it_applies": "This clause is relevant but does not directly apply to this transaction. The GNN score and risk tier indicate a low-risk scenario.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "EU 5th Anti-Money Laundering Directive",
+            "document": "EU_5AMLD.pdf",
+            "quoted_clause": "It is therefore essential to deny terrorists this means of financing their operations, by further reducing the limits and maximum amounts under which obliged entities are allowed not to apply certain customer due diligence measures provided for by Directive (EU) 2015/849.",
+            "why_it_applies": "This clause addresses customer due diligence but does not specify a threshold or directly apply to this transaction.",
+            "matched_patterns": [
+              "customer_due_diligence_baseline"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_64316",
+      "tx_index": 64316,
+      "tx_score": 0.0,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 1,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. Clauses 1, 3, and 7 describe situations where a financial institution should report suspicious transactions to the FIU, but they do not specify any thresholds or requirements for reporting in this case.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+            "why_it_applies": "This clause describes a situation where a financial institution should report suspicious transactions, but it does not specify any thresholds or requirements for reporting in this case.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_87565",
+      "tx_index": 87565,
+      "tx_score": 0.221098,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 2,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [GRAPH EVIDENCE OVERRIDE: 1 linked wallet(s) scored >= 0.9 (max 0.938); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9381477236747742,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While there are several clauses related to suspicious activity reporting and customer due diligence, they do not directly address the specific transaction in question.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_91022",
+      "tx_index": 91022,
+      "tx_score": 0.164754,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. The GNN score is low, and the risk tier is CORE. While some of the transactions have high illicit scores, there is no clear indication that these transactions violate any specific regulatory requirements. [GRAPH EVIDENCE OVERRIDE: 9 linked wallet(s) scored >= 0.9 (max 0.997); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9965758323669434,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The investigation summary indicates a low GNN score and confidence, placing the transaction in the CORE risk tier. Upon reviewing the retrieved regulatory clauses, none directly address the specific behavior described in the investigation summary. Clauses 1-12 mostly relate to general customer due diligence and suspicious activity reporting obligations, but do not clearly apply to this case.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_92720",
+      "tx_index": 92720,
+      "tx_score": 0.318207,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 6,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [GRAPH EVIDENCE OVERRIDE: 9 linked wallet(s) scored >= 0.9 (max 0.985); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9847012758255005,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_110069",
+      "tx_index": 110069,
+      "tx_score": 0.116304,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 10,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [GRAPH EVIDENCE OVERRIDE: 10 linked wallet(s) scored >= 0.9 (max 0.995); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9947763681411743,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects or has reasonable grounds to suspect that funds are the proceeds of a criminal activity, or are related to terrorist financing, it should be required, by law, to report promptly its suspicions to the financial intelligence unit (FIU). 21.",
+            "why_it_applies": "This clause is relevant to the query label sar_reporting_obligation, but does not directly apply to this transaction.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "EU 5th Anti-Money Laundering Directive",
+            "document": "EU_5AMLD.pdf",
+            "quoted_clause": "It is therefore essential to deny terrorists this means of financing their operations, by further reducing the limits and maximum amounts under which obliged entities are allowed not to apply certain customer due diligence measures provided for by Directive (EU) 2015/849.",
+            "why_it_applies": "This clause is relevant to the query label customer_due_diligence_baseline, but does not directly apply to this transaction.",
+            "matched_patterns": [
+              "customer_due_diligence_baseline"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_126719",
+      "tx_index": 126719,
+      "tx_score": 7.9e-05,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.7704136967658997,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While there are several clauses related to suspicious activity reporting and customer due diligence, none of them directly apply to this transaction based on the investigation summary.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_132323",
+      "tx_index": 132323,
+      "tx_score": 0.0,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted",
+        "reasoning": "The GNN score is very low (0.0000), indicating a lack of confidence in the investigation summary. The retrieved regulatory clauses do not clearly apply to this transaction, and there are no specific thresholds or examples mentioned that match the evidence.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.8333250284194946,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_136133",
+      "tx_index": 136133,
+      "tx_score": 0.005669,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 5,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [GRAPH EVIDENCE OVERRIDE: 5 linked wallet(s) scored >= 0.9 (max 0.991); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9910949468612671,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_140707",
+      "tx_index": 140707,
+      "tx_score": 0.032435,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "monitor",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While Clause 1 mentions suspicious transaction reporting, it does not specify any thresholds or examples that match the evidence in this case. Clauses 2 and 3 discuss virtual assets and VASPs, but they do not directly address the specific behavior observed in this transaction. Clause 4 lists various patterns of suspicious activity, but none of them are explicitly mentioned in the investigation summary. [GRAPH EVIDENCE OVERRIDE: 8 linked wallet(s) scored >= 0.9 (max 0.981); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.]",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+            "why_it_applies": "This clause is relevant because it mentions suspicious transaction reporting, but it does not provide any specific guidance on how to identify suspicious transactions or what thresholds to use.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9806246757507324,
+        "graph_override_tools": [
+          "expand_counterparties",
+          "cluster_membership"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_148537",
+      "tx_index": 148537,
+      "tx_score": 0.008564,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 5,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [GRAPH EVIDENCE OVERRIDE: 5 linked wallet(s) scored >= 0.9 (max 1.000); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9997652769088745,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. The GNN score is low, and none of the retrieved clauses directly describe this exact pattern.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_149845",
+      "tx_index": 149845,
+      "tx_score": 0.0,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 2,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 1,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [GRAPH EVIDENCE OVERRIDE: 7 linked wallet(s) scored >= 0.9 (max 0.964); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9635776281356812,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects or has reasonable grounds to suspect that funds are the proceeds of a criminal activity, or are related to terrorist financing, it should be required, by law, to report promptly its suspicions to the financial intelligence unit (FIU). 21.",
+            "why_it_applies": "This clause mentions reporting suspicious transactions but does not specify any thresholds or examples matching this transaction.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "EU 5th Anti-Money Laundering Directive",
+            "document": "EU_5AMLD.pdf",
+            "quoted_clause": "It is therefore essential to deny terrorists this means of financing their operations, by further reducing the limits and maximum amounts under which obliged entities are allowed not to apply certain customer due diligence measures provided for by Directive (EU) 2015/849.",
+            "why_it_applies": "This clause mentions customer due diligence but does not specify any thresholds or examples matching this transaction.",
+            "matched_patterns": [
+              "customer_due_diligence_baseline"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_149970",
+      "tx_index": 149970,
+      "tx_score": 0.0,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 4,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations",
+          "trace_flow"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: The SPECIFIC clause (Clause 3) describes a pattern of suspicious activity that could be indicative of a violation, but it does not directly state that the described activity is illegal. The other clauses are either generic or irrelevant to this specific transaction.]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The investigation summary indicates a GNN score of 0.0000 with low confidence, placing the transaction in the CORE risk tier. While several clauses discuss suspicious activity reporting and customer due diligence, none directly apply to this specific transaction or provide clear regulatory thresholds.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_168344",
+      "tx_index": 168344,
+      "tx_score": 0.000421,
+      "walletgat_caught": true,
+      "n_illicit_linked_wallets": 2,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "The GNN score is very low (0.0004) and the confidence is also low, indicating that there may not be enough evidence to support a clear violation. The retrieved clauses do not directly apply to this transaction. [GRAPH EVIDENCE OVERRIDE: 3 linked wallet(s) scored >= 0.9 (max 0.966); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9656895399093628,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction. The GNN score is low, indicating that the risk tier is CORE.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_919",
+      "tx_index": 919,
+      "tx_score": 0.0084,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 4,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.48603034019470215,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction. The GNN score is low (0.0084), indicating that the risk tier is CORE.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If, during the establishment or course of the customer relationship, or when conducting occasional transactions, a financial institution suspects that transactions relate to money laundering or terrorist financing, then the institution should: (a) normally seek to identify and verify the identity 34 of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply; and (b) make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+            "why_it_applies": "This clause mentions suspicious activity reporting, but it does not directly apply to this transaction. The quoted_clause is relevant to customer due diligence and suspicious activity reporting, but it does not specify any thresholds or examples that match the evidence.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "EU 5th Anti-Money Laundering Directive",
+            "document": "EU_5AMLD.pdf",
+            "quoted_clause": "(12) Business relationships or transactions involving high-risk third countries should be limited when significant weak \u00ad nesses in the AML/CFT regime of the third-countries concerned are identified, unless adequate additional mitigating measures or countermeasures are applied.",
+            "why_it_applies": "This clause mentions customer due diligence, but it does not directly apply to this transaction. The quoted_clause is relevant to business relationships and transactions involving high-risk third countries, but it does not specify any thresholds or examples that match the evidence.",
+            "matched_patterns": [
+              "customer_due_diligence_baseline"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_6068",
+      "tx_index": 6068,
+      "tx_score": 0.000863,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted",
+        "reasoning": "The retrieved regulatory clauses do not clearly support a violation of financial regulations for this transaction. While the clauses provide general guidance on AML/CFT obligations and suspicious activity reporting, they do not directly address the specific patterns or behaviors observed in this transaction.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.13055555522441864,
+        "graph_override_tools": [
+          "expand_counterparties",
+          "cluster_membership"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of financial regulations for this transaction. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to the specific circumstances described in the investigation summary.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_64676",
+      "tx_index": 64676,
+      "tx_score": 0.00078,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted",
+        "reasoning": " [GRAPH EVIDENCE OVERRIDE: 1 linked wallet(s) scored >= 0.9 (max 0.975); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.] [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 3 specifically describes the obligation to report suspicious transactions regardless of risk or amount, but does not indicate that this transaction violates a regulation.]",
+        "citations": [],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9753796458244324,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "[FAITHFULNESS WARNING \u2014 1 citation(s) removed: quotes not found verbatim or via normalised match in retrieved clauses]\n\nThe GNN score is very low (0.0008), and the retrieved clauses do not clearly support a violation of specific financial regulations. While some clauses mention suspicious activity reporting, they are too general or lack explicit thresholds.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects that transactions relate to money laundering or terrorist financing, then the institution should: (a) normally seek to identify and verify the identity of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply; and (b) make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+            "why_it_applies": "This clause is relevant because it mentions the obligation to report suspicious transactions, but it does not provide explicit thresholds or examples matching the evidence.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "normalised"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_67333",
+      "tx_index": 67333,
+      "tx_score": 0.057131,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 1,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.5288221836090088,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While there are several clauses related to suspicious activity reporting and customer due diligence, they do not directly address the transaction in question.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects or has reasonable grounds to suspect that funds are the proceeds of a criminal activity, or are related to terrorist financing, it should be required, by law, to report promptly its suspicions to the financial intelligence unit (FIU). 21.",
+            "why_it_applies": "This clause is relevant because it describes the obligation to report suspicious transactions, but it does not provide a clear threshold for what constitutes suspicious activity.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_102609",
+      "tx_index": 102609,
+      "tx_score": 3.9e-05,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "The GNN score is very low (0.0000), indicating a lack of clear regulatory grounding for this transaction. While the retrieved clauses cover relevant areas such as customer due diligence and suspicious transaction reporting, they do not directly describe this exact pattern.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+            "why_it_applies": "This clause directly mentions reporting suspicious transactions, but does not provide enough context for this specific case.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "FinCEN SAR Narrative Guidance",
+            "document": "FinCEN_SAR_Narrative_Guidance.pdf",
+            "quoted_clause": "Examples of some common patterns of suspicious activity are: \u2022 a lack of evidence of legitimate business activity, or any business operations at all, undertaken by many of the parties to the transaction(s);",
+            "why_it_applies": "This clause provides general examples of suspicious activity, but does not specifically describe this case.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.5931001901626587,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they are either too general or lack specific thresholds or examples matching the evidence.",
+        "citations": [
+          {
+            "regulation": "FATF 40 Recommendations",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects or has reasonable grounds to suspect that funds are the proceeds of a criminal activity, or are related to terrorist financing, it should be required, by law, to report promptly its suspicions to the financial intelligence unit (FIU). 21.",
+            "why_it_applies": "This clause mentions reporting suspicious transactions but does not specify any thresholds or examples matching the evidence.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "EU 5th Anti-Money Laundering Directive",
+            "document": "EU_5AMLD.pdf",
+            "quoted_clause": "It is therefore essential to deny terrorists this means of financing their operations, by further reducing the limits and maximum amounts under which obliged entities are allowed not to apply certain customer due diligence measures provided for by Directive (EU) 2015/849.",
+            "why_it_applies": "This clause mentions reducing limits and maximum amounts but does not provide specific thresholds or examples matching the evidence.",
+            "matched_patterns": [
+              "customer_due_diligence_baseline"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_107840",
+      "tx_index": 107840,
+      "tx_score": 1e-06,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted",
+        "reasoning": "The retrieved regulatory clauses do not clearly support a violation of the regulations. While they provide general guidance on customer due diligence, suspicious transaction reporting, and anti-money laundering obligations, they do not directly address the specific circumstances described in the investigation summary.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.48557958006858826,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this specific transaction. The GNN score is low, indicating that the risk tier is CORE.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects or has reasonable grounds to suspect that funds are the proceeds of a criminal activity, or are related to terrorist financing, it should be required, by law, to report promptly its suspicions to the financial intelligence unit (FIU). 21.",
+            "why_it_applies": "This clause mentions reporting suspicious transactions, but does not directly apply to this specific transaction.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "EU 5th Anti-Money Laundering Directive",
+            "document": "EU_5AMLD.pdf",
+            "quoted_clause": "It is therefore essential to deny terrorists this means of financing their operations, by further reducing the limits and maximum amounts under which obliged entities are allowed not to apply certain customer due diligence measures provided for by Directive (EU) 2015/849.",
+            "why_it_applies": "This clause mentions customer due diligence, but does not directly apply to this specific transaction.",
+            "matched_patterns": [
+              "customer_due_diligence_baseline"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_107847",
+      "tx_index": 107847,
+      "tx_score": 0.029297,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: The SPECIFIC clause (Clause 3) does not imply a violation of any regulation, as it only describes the obligation to report suspicious transactions without specifying what constitutes suspicious activity.]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.6409649848937988,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction. The GNN score is low, indicating that the risk tier is CORE.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects or has reasonable grounds to suspect that funds are the proceeds of a criminal activity, or are related to terrorist financing, it should be required, by law, to report promptly its suspicions to the financial intelligence unit (FIU). 21.",
+            "why_it_applies": "This clause mentions reporting suspicious transactions, but does not directly apply to this transaction. The quoted_clause is relevant to the query: sar_reporting_obligation",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "EU 5th Anti-Money Laundering Directive (2018/843)",
+            "document": "EU_5AMLD.pdf",
+            "quoted_clause": "It is therefore essential to deny terrorists this means of financing their operations, by further reducing the limits and maximum amounts under which obliged entities are allowed not to apply certain customer due diligence measures provided for by Directive (EU) 2015/849.",
+            "why_it_applies": "This clause mentions customer due diligence, but does not directly apply to this transaction. The quoted_clause is relevant to the query: customer_due_diligence_baseline",
+            "matched_patterns": [
+              "customer_due_diligence_baseline"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_112282",
+      "tx_index": 112282,
+      "tx_score": 0.068906,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.8210159540176392,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_134213",
+      "tx_index": 134213,
+      "tx_score": 0.01554,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "violation_possible",
+        "recovered": true,
+        "disposition": "monitor",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While Clause 1 suggests that financial institutions should seek to identify and verify the identity of customers and beneficial owners when suspicious transactions are suspected, it does not specify any thresholds or examples matching the evidence in this case. Similarly, Clause 2 emphasizes the obligation for VASPs and other obliged entities to report suspicious transactions regardless of amount or completion status, but again, no specific thresholds or examples are provided. [GRAPH EVIDENCE OVERRIDE: 1 linked wallet(s) scored >= 0.9 (max 0.995); verdict upgraded from 'no_clear_violation'. Basis: Actor-GNN wallet illicit scores, not clause text. Suspicion formed under FATF Rec. 20 reporting obligation.]",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+            "why_it_applies": "This clause applies because it outlines the obligation for financial institutions to report suspicious transactions, which is relevant to this case.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          },
+          {
+            "regulation": "FATF Guidance on Virtual Assets and VASPs",
+            "document": "FATF_Guidance_Virtual_Assets_2021.pdf",
+            "quoted_clause": "report their ML/TF suspicions once formed and regardless of the amount of the transaction or whether the transaction has completed.",
+            "why_it_applies": "This clause applies because it emphasizes the obligation for VASPs and other obliged entities to report suspicious transactions, which is relevant to this case.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": true,
+        "max_wallet_illicit": 0.9952001571655273,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_143441",
+      "tx_index": 143441,
+      "tx_score": 0.0,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.7119749188423157,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction. The GNN score is low, indicating that there may be no clear regulatory grounds for a violation.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_143576",
+      "tx_index": 143576,
+      "tx_score": 0.00014,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.8090841174125671,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_155973",
+      "tx_index": 155973,
+      "tx_score": 0.0,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 2 specifically mentions suspicious transactions and reporting requirements for VASPs, but the activity description does not provide enough information to determine if a violation occurred.]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of financial regulations for this transaction. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to the given scenario.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_156155",
+      "tx_index": 156155,
+      "tx_score": 0.142827,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "[FAITHFULNESS WARNING \u2014 1 citation(s) removed: quotes not found verbatim or via normalised match in retrieved clauses]\n\nThe retrieved clauses do not clearly support a violation of financial regulations for this transaction. While the clauses provide general guidance on suspicious activity reporting and customer due diligence, they do not directly address the specific behavior observed in this investigation.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "should: (a) normally seek to identify and verify the identity of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply;",
+            "why_it_applies": "This clause provides general guidance on customer due diligence, but does not directly address the specific behavior observed in this investigation.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "normalised"
+          },
+          {
+            "regulation": "FinCEN CVC Advisory FIN-2019-A003",
+            "document": "FinCEN_Crypto_SAR_Guidance.pdf",
+            "quoted_clause": "A financial institution is required to file a SAR if it knows, suspects, or has reason to suspect a transaction conducted or attempted by, at, or through the financial institution involves funds derived from illegal activity, or attempts to disguise funds derived from illegal activity;",
+            "why_it_applies": "This clause provides general guidance on suspicious activity reporting, but does not directly address the specific behavior observed in this investigation.",
+            "matched_patterns": [
+              "agent_regulation_search"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.8960267901420593,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "[FAITHFULNESS WARNING \u2014 1 citation(s) removed: quotes not found verbatim or via normalised match in retrieved clauses]\n\nThe retrieved clauses do not clearly support a violation of the regulations. Clauses related to customer due diligence and suspicious activity reporting are present, but they either lack specific thresholds or do not directly apply to this transaction.",
+        "citations": [
+          {
+            "regulation": "FATF 40 Recommendations",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If, during the establishment or course of the customer relationship, or when conducting occasional transactions, a financial institution suspects that transactions relate to money laundering or terrorist financing, then the institution should: (a) normally seek to identify and verify the identity 34 of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply; and (b) make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+            "why_it_applies": "This clause is relevant to suspicious activity reporting, but it does not directly apply to this transaction as there is no indication of suspected money laundering or terrorist financing.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_156654",
+      "tx_index": 156654,
+      "tx_score": 0.0,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.40199875831604004,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ]
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this specific transaction. The GNN score is low, indicating that the risk tier is CORE.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects or has reasonable grounds to suspect that funds are the proceeds of a criminal activity, or are related to terrorist financing, it should be required, by law, to report promptly its suspicions to the financial intelligence unit (FIU). 21.",
+            "why_it_applies": "This clause mentions reporting suspicious transactions, but does not provide explicit thresholds or examples matching this specific transaction.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": []
+      }
+    },
+    {
+      "tx_id": "node_161165",
+      "tx_index": 161165,
+      "tx_score": 0.000163,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 3,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 3,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "step_limit_reached",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: Clause 2 specifically mentions suspicious transactions and reporting requirements for VASPs, but the activity description does not provide enough information to determine if a violation occurred.]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.321235716342926,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ],
+        "n_malformed_citations": 0
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. Clauses 1, 3, and 7 describe situations where a financial institution should file a SAR, but they do not specify any thresholds or amounts that would trigger this requirement. Clause 2 describes enhanced customer due diligence measures for high-risk third countries, which is not directly relevant to this transaction. The GNN score is very low (0.0002), indicating that the model has little confidence in the transaction's suspiciousness.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If, during the establishment or course of the customer relationship, or when conducting occasional transactions, a financial institution suspects that transactions relate to money laundering or terrorist financing, then the institution should: (a) normally seek to identify and verify the identity 34 of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply; and (b) make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+            "why_it_applies": "This clause describes situations where a financial institution should file a SAR, but it does not specify any thresholds or amounts that would trigger this requirement.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": [],
+        "n_malformed_citations": 0
+      }
+    },
+    {
+      "tx_id": "node_163999",
+      "tx_index": 163999,
+      "tx_score": 0.000714,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 7,
+      "arm_A_full_investigation": {
+        "verdict": "insufficient_evidence",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": "Reasoner error: Reasoner failed to produce valid JSON after 2 attempts.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": [],
+        "n_malformed_citations": 0
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction. The GNN score is low (0.0007), indicating that the risk tier is CORE.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If, during the establishment or course of the customer relationship, or when conducting occasional transactions, a financial institution suspects that transactions relate to money laundering or terrorist financing, then the institution should: (a) normally seek to identify and verify the identity 34 of the customer and the beneficial owner, whether permanent or occasional, and irrespective of any exemption or any designated threshold that might otherwise apply; and (b) make a suspicious transaction report (STR) to the financial intelligence unit (FIU), in accordance with Recommendation 20.",
+            "why_it_applies": "This clause mentions suspicious activity reporting, but it does not directly apply to this transaction. The quoted_clause does not specify any thresholds or examples that match the evidence.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": [],
+        "n_malformed_citations": 0
+      }
+    },
+    {
+      "tx_id": "node_166420",
+      "tx_index": 166420,
+      "tx_score": 0.0,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 1,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 2,
+        "tools_used": [
+          "expand_counterparties"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "controller_failure",
+        "reasoning": " [EVIDENCE GATE OVERRIDE: a separate evidence-only check (no score/confidence visible) found the retrieved clauses do not specifically entail this transaction's behavior; verdict downgraded from 'None' to 'no_clear_violation'. Gate rationale: no clauses retrieved]",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.6948593854904175,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ],
+        "n_malformed_citations": 0
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "While the retrieved clauses cover regulatory obligations for suspicious activity reporting and customer due diligence, they do not clearly describe this specific transaction's behavior. The GNN score is low, indicating a lack of confidence in the model's assessment.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": [],
+        "n_malformed_citations": 0
+      }
+    },
+    {
+      "tx_id": "node_167250",
+      "tx_index": 167250,
+      "tx_score": 0.02632,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 6,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 4,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "step_limit_reached",
+        "reasoning": "The retrieved regulatory clauses do not clearly support a violation of the regulations. While Clause 1 mentions suspicious transaction reporting, it does not specify any thresholds or examples that match the evidence in this case. Clauses 2 and 3 discuss virtual assets and VASPs, but they do not directly apply to this transaction. Clause 4 lists various patterns of suspicious activity, but none of them are explicitly mentioned in the investigation summary.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.6544723510742188,
+        "graph_override_tools": [
+          "expand_counterparties",
+          "cluster_membership"
+        ],
+        "n_malformed_citations": 0
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of financial regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to the transaction in question.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": [],
+        "n_malformed_citations": 0
+      }
+    },
+    {
+      "tx_id": "node_168069",
+      "tx_index": 168069,
+      "tx_score": 0.005384,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 3,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [],
+        "stop_reason": "tool_budget_exhausted",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. The GNN score is low, and the risk tier is CORE. While some of the linked wallets have illicit scores above 0.3, this does not directly correspond to any specific regulatory threshold in the retrieved clauses.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.6403534412384033,
+        "graph_override_tools": [
+          "expand_counterparties"
+        ],
+        "n_malformed_citations": 0
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction. The GNN score is low, indicating that the risk tier is CORE.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects or has reasonable grounds to suspect that funds are the proceeds of a criminal activity, or are related to terrorist financing, it should be required, by law, to report promptly its suspicions to the financial intelligence unit (FIU). 21.",
+            "why_it_applies": "This clause mentions reporting suspicious transactions, but does not specify any thresholds or examples that match this transaction.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": [],
+        "n_malformed_citations": 0
+      }
+    },
+    {
+      "tx_id": "node_171232",
+      "tx_index": 171232,
+      "tx_score": 0.0,
+      "walletgat_caught": false,
+      "n_illicit_linked_wallets": 4,
+      "arm_A_full_investigation": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 5,
+        "tools_used": [
+          "cluster_membership",
+          "expand_counterparties",
+          "search_regulations"
+        ],
+        "wallet_tools_fired": [
+          "cluster_membership"
+        ],
+        "stop_reason": "tool_budget_exhausted",
+        "reasoning": "The investigation summary indicates a low GNN score and confidence, suggesting that the transaction may not be suspicious. The retrieved regulatory clauses do not provide clear grounds for a violation.",
+        "citations": [],
+        "graph_override_fired": false,
+        "max_wallet_illicit": 0.5945037007331848,
+        "graph_override_tools": [
+          "expand_counterparties",
+          "cluster_membership"
+        ],
+        "n_malformed_citations": 0
+      },
+      "arm_B_singleshot_txonly": {
+        "verdict": "no_clear_violation",
+        "recovered": false,
+        "disposition": "clear",
+        "n_tool_calls": 0,
+        "tools_used": [],
+        "wallet_tools_fired": [],
+        "stop_reason": "single_pass_baseline",
+        "reasoning": "The retrieved clauses do not clearly support a violation of the regulations. While some clauses mention suspicious activity reporting and customer due diligence, they do not directly apply to this transaction. The GNN score is low, indicating that the risk tier is CORE.",
+        "citations": [
+          {
+            "regulation": "FATF Recommendation 20",
+            "document": "FATF_40_Recommendations.pdf",
+            "quoted_clause": "If a financial institution suspects or has reasonable grounds to suspect that funds are the proceeds of a criminal activity, or are related to terrorist financing, it should be required, by law, to report promptly its suspicions to the financial intelligence unit (FIU). 21.",
+            "why_it_applies": "This clause mentions suspicious activity reporting, but does not directly apply to this transaction. The threshold for reporting is not specified in the retrieved material.",
+            "matched_patterns": [
+              "sar_reporting_obligation"
+            ],
+            "faithfulness_verified": true,
+            "faithfulness_method": "exact"
+          }
+        ],
+        "graph_override_fired": false,
+        "max_wallet_illicit": null,
+        "graph_override_tools": [],
+        "n_malformed_citations": 0
+      }
+    }
+  ]
+}

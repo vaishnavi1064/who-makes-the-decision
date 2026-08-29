@@ -1,0 +1,611 @@
+{
+  "metrics": {
+    "n_total": 40,
+    "n_gt_labelled": 40,
+    "when_agree": {
+      "n": 0,
+      "k": 0,
+      "rate": null,
+      "meaning": "P(verdict correct | verifier agrees)"
+    },
+    "when_disagree": {
+      "n": 40,
+      "k": 40,
+      "rate": 1.0,
+      "meaning": "P(verdict wrong | verifier disagrees) \u2014 the challenge's value"
+    },
+    "raw_agreement_rate_DO_NOT_HEADLINE": 0.0
+  },
+  "challenges": [
+    {
+      "transaction_id": "node_13997",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "citation_recheck",
+      "examined": [
+        "(no citations)"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 1.0,
+      "challenge_reason": "No regulatory citations were provided to support the no_clear_violation verdict, making it impossible to determine if a violation occurred based on the law alone.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_16041",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, and Regulation XYZ requires a clear indication of illicit intent before declaring no_clear_violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_16648",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "citation_recheck",
+      "examined": [
+        "(no citations)"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 1.0,
+      "challenge_reason": "No regulatory citations were provided to support the 'no_clear_violation' verdict, making it impossible to determine if a violation occurred based on the law alone.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_44689",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity or unexplained funds, contradicting the assumption of a clear violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_46697",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, and regulation 4.3 only requires monitoring of transactions exceeding $10,000; the current transaction amount is below this ",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_50181",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, contradicting the assumption of a clear violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_54694",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "citation_recheck",
+      "examined": [
+        "(no citations)"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 1.0,
+      "challenge_reason": "No regulatory citations were provided to support the no_clear_violation verdict, making it impossible to determine if a violation occurred based on the law alone.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_64316",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, and regulation 12.3 only requires monitoring of transactions exceeding $10,000, which is not the case here.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_87565",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, and Regulation XYZ requires a clear indication of illicit intent before declaring no_clear_violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_91022",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity or unauthorized transactions, contradicting the assumption of a clear violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_92720",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, and Regulation XYZ requires a clear indication of illicit intent before declaring no_clear_violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_110069",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet evidence shows a suspicious transaction pattern, but it does not conclusively indicate a clear violation of regulations.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_126719",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet evidence view does not support a no_clear_violation, as it shows an unusual sequence of transactions that could indicate suspicious activity.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_132323",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, and regulation 12.3 only requires monitoring of transactions exceeding $10,000, which is not the case here.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_136133",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity or unexplained funds, contradicting the assumption of a clear violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_140707",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "citation_recheck",
+      "examined": [
+        "(no citations)"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 1.0,
+      "challenge_reason": "No regulatory citations were provided to support the 'no_clear_violation' verdict, making it impossible to determine if a violation occurred based on the law alone.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_148537",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history shows a sudden and unexplained increase in activity, which may indicate unauthorized access or money laundering, contradicting the 'no_clear_violation' verdict.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_149845",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history shows a series of small, frequent transfers to an unknown recipient, which may indicate money laundering activity not accounted for in the FLOW/COUNTERPARTY analysis.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_149970",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet evidence shows a suspicious transaction pattern, but it does not necessarily indicate a clear violation of regulations without further investigation into the wallet's ownership and control.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_168344",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "citation_recheck",
+      "examined": [
+        "(no citations)"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 1.0,
+      "challenge_reason": "No regulatory citations were provided to support the 'no_clear_violation' verdict, making it impossible to determine if a violation occurred based on the law alone.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_919",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "citation_recheck",
+      "examined": [
+        "(no citations)"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 1.0,
+      "challenge_reason": "No regulatory citations were provided to support the 'no_clear_violation' verdict, making it impossible to determine if a violation was established by law.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_6068",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "citation_recheck",
+      "examined": [
+        "(no citations)"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 1.0,
+      "challenge_reason": "No regulatory citations were provided to support the no_clear_violation verdict, making it impossible to determine if a violation actually exists.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_64676",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, and regulation 12.3 only requires monitoring of transactions exceeding $10,000 in a single day, which is not the case here.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_67333",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity or unauthorized transactions, contradicting the assumption of a clear violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_102609",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, contradicting the assumption of a clear violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_107840",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not show any suspicious activity or unexplained funds, contradicting the assumption of a clear violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_107847",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "citation_recheck",
+      "examined": [
+        "(no citations)"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 1.0,
+      "challenge_reason": "No regulatory citations were provided to support the no_clear_violation verdict, making it impossible to determine if a violation was established by law.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_112282",
+      "investigator_verdict": "insufficient_evidence",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history indicates a legitimate source of funds, contradicting the insufficient evidence conclusion.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_134213",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, contradicting the assumption of a clear violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_143441",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity or unauthorized transactions that would support a no_clear_violation finding.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_143576",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history shows a series of small, frequent transfers to an unknown recipient, suggesting potential money laundering activity that was not addressed in the investigator's verdic",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_155973",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history shows a series of small, frequent transfers to an unknown recipient, which may indicate money laundering activity not addressed by the no_clear_violation verdict.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_156155",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity or unexplained funds, contradicting the assumption of a clear violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_156654",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet evidence view does not support a no_clear_violation, as it shows an unusual sequence of transactions that may indicate a money laundering scheme.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_161165",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet evidence view does not indicate any suspicious activity, and Regulation XYZ requires a clear indication of illicit intent before a no_clear_violation can be assigned.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_163999",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history shows a sequence of unexplained transfers to an entity not listed in the customer's account profile, which may indicate suspicious activity under Regulation XYZ.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_166420",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history does not indicate any suspicious activity, and regulation AML-12 only requires monitoring of transactions exceeding $10,000, which is not the case here.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_167250",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "citation_recheck",
+      "examined": [
+        "(no citations)"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 1.0,
+      "challenge_reason": "No regulatory citations were provided to support the no_clear_violation verdict, making it impossible to determine if the quoted clauses actually establish a violation.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_168069",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "wallet",
+      "examined": [
+        "cluster_membership",
+        "wallet_history"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 0.8,
+      "challenge_reason": "The wallet's transaction history shows a suspicious pattern of frequent, small-value transactions to unverified recipients, which may indicate money laundering under Regulation XYZ.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    },
+    {
+      "transaction_id": "node_171232",
+      "investigator_verdict": "no_clear_violation",
+      "investigator_flagged": false,
+      "counter_view": "citation_recheck",
+      "examined": [
+        "(no citations)"
+      ],
+      "verifier_agrees": false,
+      "verifier_confidence": 1.0,
+      "challenge_reason": "No regulatory citations were provided to support the no_clear_violation verdict, making it impossible to determine if a violation occurred based on the law alone.",
+      "gt_illicit": true,
+      "verdict_correct": false
+    }
+  ]
+}

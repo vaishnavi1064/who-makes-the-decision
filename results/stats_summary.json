@@ -1,0 +1,214 @@
+{
+  "_provenance": {
+    "generated_by": "evaluation/analysis/compute_stats.py",
+    "inputs": [
+      "results/recovery_postfix.json",
+      "results/fp_postfix.json"
+    ],
+    "escalation_flag_verdicts": [
+      "violation_likely",
+      "violation_possible"
+    ],
+    "n_bootstrap": 20000,
+    "bootstrap_seed": 20260826,
+    "ci_method": "Wilson score (analytic) + percentile bootstrap",
+    "note": "counts recomputed from per-case verdicts and asserted equal to each file's stored metrics block; framing is ESCALATION on a majority-licit pool"
+  },
+  "arm_A_escalation": {
+    "k": 31,
+    "n": 40,
+    "rate": 0.775,
+    "wilson95": [
+      0.6249690325768998,
+      0.8768390867645925
+    ],
+    "boot95": [
+      0.65,
+      0.9
+    ]
+  },
+  "arm_B_escalation": {
+    "k": 0,
+    "n": 40,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.08762160119728664
+    ],
+    "boot95": [
+      0.0,
+      0.0
+    ]
+  },
+  "arm_A_by_stratum": {
+    "walletgat_caught": {
+      "n": 20,
+      "k": 19,
+      "rate": 0.95,
+      "wilson95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "boot95": [
+        0.85,
+        1.0
+      ]
+    },
+    "walletgat_missed": {
+      "n": 20,
+      "k": 12,
+      "rate": 0.6,
+      "wilson95": [
+        0.3865815007622531,
+        0.781193467627183
+      ],
+      "boot95": [
+        0.4,
+        0.8
+      ]
+    }
+  },
+  "mcnemar_A_vs_B": {
+    "paired_n": 40,
+    "b_A_flag_B_not": 31,
+    "c_B_flag_A_not": 0,
+    "n_discordant": 31,
+    "exact_binomial_p": 9.313225746154785e-10,
+    "chi2_continuity_corrected": 29.032258064516128,
+    "chi2_p": 7.118304168329814e-08,
+    "paired_rate_difference": 0.775,
+    "paired_rate_diff_boot95": [
+      0.65,
+      0.9
+    ]
+  },
+  "false_positive": {
+    "k": 39,
+    "n": 80,
+    "rate": 0.4875,
+    "wilson95": [
+      0.3810787954038107,
+      0.5950666578345775
+    ],
+    "boot95": [
+      0.375,
+      0.6
+    ],
+    "by_band": {
+      "HIGH_licit": {
+        "n": 40,
+        "k": 22,
+        "rate": 0.55,
+        "wilson95": [
+          0.3982909179893206,
+          0.6929469218909509
+        ],
+        "boot95": [
+          0.4,
+          0.7
+        ]
+      },
+      "LOW_licit": {
+        "n": 40,
+        "k": 17,
+        "rate": 0.425,
+        "wilson95": [
+          0.28509392559950375,
+          0.5780493145800892
+        ],
+        "boot95": [
+          0.275,
+          0.575
+        ]
+      }
+    },
+    "high_minus_low_boot95": [
+      -0.09999999999999998,
+      0.35
+    ]
+  },
+  "operational_discrimination": {
+    "sensitivity_proxy": 0.775,
+    "sensitivity_wilson95": [
+      0.6249690325768998,
+      0.8768390867645925
+    ],
+    "false_positive_rate": 0.4875,
+    "fpr_wilson95": [
+      0.3810787954038107,
+      0.5950666578345775
+    ],
+    "specificity": 0.5125,
+    "specificity_wilson95": [
+      0.40493334216542254,
+      0.6189212045961893
+    ],
+    "specificity_boot95": [
+      0.4,
+      0.625
+    ],
+    "balanced_accuracy": 0.64375,
+    "balanced_accuracy_boot95": [
+      0.55625,
+      0.7250000000000001
+    ],
+    "risk_difference": 0.28750000000000003,
+    "risk_difference_boot95": [
+      0.11250000000000004,
+      0.45000000000000007
+    ],
+    "lr_plus": 1.5897435897435899,
+    "lr_plus_lognormal95": [
+      1.2015833330234922,
+      2.1032953867390436
+    ],
+    "lr_plus_boot95": [
+      1.2083333333333333,
+      2.1333333333333333
+    ]
+  },
+  "override_attribution": {
+    "arm_A_escalations_without_override": 0,
+    "arm_A_escalations_total": 31,
+    "fp_flags_without_override": 0,
+    "fp_flags_total": 39
+  },
+  "console_report": [
+    "==============================================================================",
+    "TASK 1 - STATISTICAL RIGOR   (all counts recomputed from per-case records)",
+    "==============================================================================",
+    "escalation flag set = ['violation_likely', 'violation_possible']",
+    "recovery_postfix.json : n=40 GT-illicit low-tx-score cases, paired arms",
+    "fp_postfix.json       : n=80 GT-licit controls, arm A only",
+    "",
+    "-- Escalation rates -------------------------------------------------------",
+    "Arm A (full investigation)  31/40   Wilson 77.5% [62.5, 87.7]   boot 77.5% [65.0, 90.0]",
+    "Arm B (single-shot tx-only) 0/40    Wilson 0.0% [0.0, 8.8]   boot 0.0% [0.0, 0.0]",
+    "  caught-by-WalletGAT   19/20   Wilson 95.0% [76.4, 99.1]",
+    "  missed-by-WalletGAT   12/20   Wilson 60.0% [38.7, 78.1]",
+    "",
+    "-- Paired A vs B (McNemar, same 40 cases) ---------------------------------",
+    "discordant: b (A flag, B not) = 31   c (B flag, A not) = 0",
+    "exact binomial p = 9.313e-10   |   chi2_cc = 29.032, p = 7.118e-08",
+    "paired rate difference = 77.5 pp   boot 95% [65.0, 90.0]",
+    "",
+    "-- False positives on GT-licit controls -----------------------------------",
+    "FP (firing) rate  39/80   Wilson 48.8% [38.1, 59.5]   boot 48.8% [37.5, 60.0]",
+    "  HIGH_licit   22/40   Wilson 55.0% [39.8, 69.3]",
+    "  LOW_licit    17/40   Wilson 42.5% [28.5, 57.8]",
+    "  HIGH - LOW band difference = 12.5 pp   boot 95% [-10.0, 35.0]",
+    "",
+    "-- Operational discrimination ---------------------------------------------",
+    "sensitivity proxy (Arm A escalation) 77.5%  [62.5, 87.7]  (Wilson)",
+    "false-positive rate                  48.8%  [38.1, 59.5]",
+    "specificity                          51.2%  [40.5, 61.9]",
+    "balanced accuracy                    64.4%  boot [55.6, 72.5]",
+    "risk difference (sens - FPR)         28.8 pp boot [11.3, 45.0]",
+    "LR+                                  1.59   log-normal 95% [1.20, 2.10]   boot [1.21, 2.13]",
+    "",
+    "-- Override attribution ---------------------------------------------------",
+    "Arm A escalations with override_fired=False : 0 of 31",
+    "FP flags with override_fired=False          : 0 of 39",
+    "=============================================================================="
+  ]
+}

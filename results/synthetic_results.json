@@ -1,0 +1,879 @@
+{
+  "seed": 42,
+  "n_per": 10,
+  "model": "llama3.1:8b",
+  "max_steps": 6,
+  "max_tool_calls": 5,
+  "surfaced_score_threshold": 0.6,
+  "metrics": {
+    "peel_chain": {
+      "n": 10,
+      "surfaced": 10,
+      "detected": 0,
+      "surfaced_rate": 1.0,
+      "detected_rate": 0.0,
+      "gate_suppression_gap": 1.0,
+      "surfaced_but_cleared": 10
+    },
+    "layering": {
+      "n": 10,
+      "surfaced": 10,
+      "detected": 0,
+      "surfaced_rate": 1.0,
+      "detected_rate": 0.0,
+      "gate_suppression_gap": 1.0,
+      "surfaced_but_cleared": 10
+    },
+    "structuring": {
+      "n": 10,
+      "surfaced": 10,
+      "detected": 0,
+      "surfaced_rate": 1.0,
+      "detected_rate": 0.0,
+      "gate_suppression_gap": 1.0,
+      "surfaced_but_cleared": 10
+    }
+  },
+  "results": [
+    {
+      "root_id": "node_SYN_peel0_h0",
+      "typology": "peel_chain",
+      "variation": {
+        "chain_length": 4
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.73,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 1
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 3,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_peel1_h0",
+      "typology": "peel_chain",
+      "variation": {
+        "chain_length": 5
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8925,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 4,
+        "proximity_signals": [],
+        "max_downstream_fanout": 1
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_peel2_h0",
+      "typology": "peel_chain",
+      "variation": {
+        "chain_length": 6
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.678,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 1
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 3,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_peel3_h0",
+      "typology": "peel_chain",
+      "variation": {
+        "chain_length": 7
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.665,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 1
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 3,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_peel4_h0",
+      "typology": "peel_chain",
+      "variation": {
+        "chain_length": 4
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.73,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 1
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 3,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_peel5_h0",
+      "typology": "peel_chain",
+      "variation": {
+        "chain_length": 5
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.6975,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 1
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 3,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_peel6_h0",
+      "typology": "peel_chain",
+      "variation": {
+        "chain_length": 6
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.678,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 1
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 3,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_peel7_h0",
+      "typology": "peel_chain",
+      "variation": {
+        "chain_length": 7
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.665,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 1
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 3,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_peel8_h0",
+      "typology": "peel_chain",
+      "variation": {
+        "chain_length": 4
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.73,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 1
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 3,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_peel9_h0",
+      "typology": "peel_chain",
+      "variation": {
+        "chain_length": 5
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.6975,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 1
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 3,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_layer0_h0",
+      "typology": "layering",
+      "variation": {
+        "fan_out": 4
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 3,
+        "proximity_signals": [],
+        "max_downstream_fanout": 4
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 4,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_layer1_h0",
+      "typology": "layering",
+      "variation": {
+        "fan_out": 5
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 3,
+        "proximity_signals": [],
+        "max_downstream_fanout": 5
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 4,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_layer2_h0",
+      "typology": "layering",
+      "variation": {
+        "fan_out": 6
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 4,
+        "proximity_signals": [],
+        "max_downstream_fanout": 6
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_layer3_h0",
+      "typology": "layering",
+      "variation": {
+        "fan_out": 7
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 4,
+        "proximity_signals": [],
+        "max_downstream_fanout": 7
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_layer4_h0",
+      "typology": "layering",
+      "variation": {
+        "fan_out": 8
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 3,
+        "proximity_signals": [],
+        "max_downstream_fanout": 8
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 4,
+      "stop_reason": "step_limit_reached"
+    },
+    {
+      "root_id": "node_SYN_layer5_h0",
+      "typology": "layering",
+      "variation": {
+        "fan_out": 4
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 4,
+        "proximity_signals": [],
+        "max_downstream_fanout": 4
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_layer6_h0",
+      "typology": "layering",
+      "variation": {
+        "fan_out": 5
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 4,
+        "proximity_signals": [],
+        "max_downstream_fanout": 5
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_layer7_h0",
+      "typology": "layering",
+      "variation": {
+        "fan_out": 6
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 4,
+        "proximity_signals": [],
+        "max_downstream_fanout": 6
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_layer8_h0",
+      "typology": "layering",
+      "variation": {
+        "fan_out": 7
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 4,
+        "proximity_signals": [],
+        "max_downstream_fanout": 7
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_layer9_h0",
+      "typology": "layering",
+      "variation": {
+        "fan_out": 8
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.8,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 4,
+        "proximity_signals": [],
+        "max_downstream_fanout": 8
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_struct0_h0",
+      "typology": "structuring",
+      "variation": {
+        "n_siblings": 6
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.7,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 6
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_struct1_h0",
+      "typology": "structuring",
+      "variation": {
+        "n_siblings": 8
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.7,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 8
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_struct2_h0",
+      "typology": "structuring",
+      "variation": {
+        "n_siblings": 10
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.7,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 10
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_struct3_h0",
+      "typology": "structuring",
+      "variation": {
+        "n_siblings": 12
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.7,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 12
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_struct4_h0",
+      "typology": "structuring",
+      "variation": {
+        "n_siblings": 6
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.7,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 6
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_struct5_h0",
+      "typology": "structuring",
+      "variation": {
+        "n_siblings": 8
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.7,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 8
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_struct6_h0",
+      "typology": "structuring",
+      "variation": {
+        "n_siblings": 10
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.7,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 10
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_struct7_h0",
+      "typology": "structuring",
+      "variation": {
+        "n_siblings": 12
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.7,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 12
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_struct8_h0",
+      "typology": "structuring",
+      "variation": {
+        "n_siblings": 6
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.7,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 6
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    },
+    {
+      "root_id": "node_SYN_struct9_h0",
+      "typology": "structuring",
+      "variation": {
+        "n_siblings": 8
+      },
+      "gold": "illicit",
+      "pre_gate": {
+        "pattern_surfaced": true,
+        "max_wallet_illicit_score": 0.7,
+        "max_flow_illicit_score": null,
+        "n_planted_wallets_surfaced": 2,
+        "proximity_signals": [],
+        "max_downstream_fanout": 8
+      },
+      "post_gate": {
+        "verdict": "no_clear_violation",
+        "detected": false,
+        "disposition": "clear",
+        "gate_override": false
+      },
+      "tools_used": [
+        "expand_counterparties",
+        "search_regulations"
+      ],
+      "n_tool_calls": 5,
+      "stop_reason": "tool_budget_exhausted"
+    }
+  ]
+}

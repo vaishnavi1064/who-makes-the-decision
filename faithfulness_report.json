@@ -1,0 +1,31 @@
+{
+  "n_assessments": 3,
+  "total_citations": 7,
+  "faithful": {
+    "verified_true": 0,
+    "verified_false": 0,
+    "field_absent": 7,
+    "fraction_of_total": 0.0,
+    "fraction_of_present": null
+  },
+  "by_method": {
+    "absent": 7
+  },
+  "per_verdict": {
+    "violation_likely": {
+      "n_citations": 7,
+      "verified_true": 0,
+      "verified_false": 0,
+      "field_absent": 7,
+      "rate_of_present": null
+    }
+  },
+  "gate_overrides": {
+    "count": 0,
+    "verdicts": {},
+    "assessments": [],
+    "invariant_all_no_clear_violation": true,
+    "violations_of_invariant": []
+  },
+  "input": "data/compliance_assessments.json"
+}

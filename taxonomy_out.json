@@ -1,0 +1,58 @@
+{
+  "threshold": 0.5,
+  "n_assessed": 3,
+  "skipped_no_score": 0,
+  "cells": {
+    "agree_suspicious": 3,
+    "agree_clean": 0,
+    "disagree_B_score_high_regs_clear": 0,
+    "disagree_C_score_low_regs_flag": 0
+  },
+  "correctness": {
+    "disagree_B_score_high_regs_clear": {
+      "agent1_right": 0,
+      "agent2_right": 0,
+      "unlabeled": 0
+    },
+    "disagree_C_score_low_regs_flag": {
+      "agent1_right": 0,
+      "agent2_right": 0,
+      "unlabeled": 0
+    }
+  },
+  "rows": [
+    {
+      "transaction_id": "node_151130",
+      "score": 0.9987,
+      "verdict": "violation_likely",
+      "y": 0,
+      "true_label": "illicit",
+      "timestep": 38,
+      "cell": "agree_suspicious",
+      "ground_truth_sided_with": null,
+      "post_shift_unreliable": false
+    },
+    {
+      "transaction_id": "node_150981",
+      "score": 0.9987,
+      "verdict": "violation_likely",
+      "y": 0,
+      "true_label": "illicit",
+      "timestep": 38,
+      "cell": "agree_suspicious",
+      "ground_truth_sided_with": null,
+      "post_shift_unreliable": false
+    },
+    {
+      "transaction_id": "node_150982",
+      "score": 0.9986,
+      "verdict": "violation_likely",
+      "y": 0,
+      "true_label": "illicit",
+      "timestep": 38,
+      "cell": "agree_suspicious",
+      "ground_truth_sided_with": null,
+      "post_shift_unreliable": false
+    }
+  ]
+}

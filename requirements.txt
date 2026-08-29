@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Multi-Agent AML Transaction Monitoring — Python dependencies
+#
+# PyTorch is deliberately NOT pinned here. Install it FIRST, matching your CUDA
+# version, then install this file:
+#     https://pytorch.org/get-started/locally/
+# See docs/SETUP_GUIDE.md — Step 2 for the exact pip install command.
+# Do NOT install torch from this file if you want CUDA support.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# --- Agent 1 (Balanced-BiEGCN + WalletGAT) ---------------------------------
+# torch>=2.5.1         # install manually with the CUDA index URL (see above)
+torch-geometric>=2.4.0
+scikit-learn>=1.3.0
+
+# --- Agent 2 (Compliance RAG) ----------------------------------------------
+faiss-cpu>=1.7.4
+sentence-transformers>=2.7.0
+pypdf>=4.0.0
+ollama>=0.3.0
+nltk>=3.8.0          # sentence-aware chunking (punkt tokenizer auto-downloaded)
+rank-bm25>=0.2.2     # sparse BM25 retrieval for hybrid search
+
+# --- Shared ----------------------------------------------------------------
+numpy>=1.24.0
+pandas>=2.0.0
+pydantic>=2.0.0
+
+# --- Tests -----------------------------------------------------------------
+pytest
+
+# wallet_gnn training uses NeighborLoader (mini-batch sampling over the 5.7M-edge
+# wallet graph) — this requires a compiled sampling backend, tied to your exact
+# torch+CUDA build, so it can't be pinned above:
+#   pip install pyg-lib -f https://data.pyg.org/whl/torch-<your-torch-version>.html
